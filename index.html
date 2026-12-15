@@ -1832,6 +1832,59 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
 @media (min-width: 900px) { html { scroll-padding-top: 70px; scroll-padding-bottom: 150px; } }
 
 </style>
+<style id="rcvx-css">
+/* >>> RCV-ANIM (capa d'animacions, només visual) — inici. Tot depèn de la classe html.rcvx que posa el script; sense ell, l'app queda igual que abans. */
+html.rcvx .tabs button, html.rcvx .btn, html.rcvx .ibtn, html.rcvx .seg label { -webkit-tap-highlight-color: transparent; }
+
+/* ---- Pastilla de les pestanyes ---- */
+html.rcvx-tabs .tabs button.on { color: var(--mute); background: none; }
+html.rcvx-tabs .tabs button.on::before { display: none; }
+.rcvx-pill { position: absolute; left: 0; top: 0; z-index: 2; overflow: hidden; pointer-events: none; border-radius: 12px; background: var(--accent); box-shadow: 0 3px 10px rgba(17, 94, 115, .28); will-change: transform; }
+.rcvx-ghost { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.tabs .rcvx-ghost button { position: absolute; flex: none; margin: 0; color: #fff; background: none; border: 0; pointer-events: none; }
+.tabs .rcvx-ghost button::before { display: none; }
+
+/* ---- Botons: elevació en passar-hi per sobre i pulsació en prémer ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html.rcvx .btn, html.rcvx .ibtn { transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; }
+  html.rcvx .btn:not(:disabled):active, html.rcvx .ibtn:not(:disabled):active { transform: scale(.96); }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html.rcvx .btn:not(:disabled):hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(17, 94, 115, .22); }
+  html.rcvx .btn:not(:disabled):active { transform: scale(.96); box-shadow: none; }
+}
+
+/* ---- Botons segmentats d'una fila: pastilla que llisca ---- */
+html.rcvx .seg.rcvx-seg { position: relative; }
+.rcvx-segpill { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; background: var(--accent); will-change: transform; }
+html.rcvx .seg.rcvx-seg label { z-index: 1; }
+html.rcvx .seg.rcvx-seg input:checked + span { background: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html.rcvx .seg.rcvx-seg span { transition: color .14s ease .1s; }
+}
+
+/* ---- Baròmetre de risc ---- */
+#rcvx-baro { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 0; max-width: 560px; }
+#rcvx-baro .rcvx-bt { flex: 1 1 96px; min-width: 96px; display: flex; gap: 3px; height: 9px; }
+#rcvx-baro .rcvx-bt i { flex: 1; position: relative; overflow: hidden; border-radius: 3px; background: #E3E9EB; }
+#rcvx-baro .rcvx-bt i::after { content: ''; position: absolute; inset: 0; background: var(--c); transform: scaleX(0); transform-origin: left center; }
+#rcvx-baro .rcvx-bt i.f::after { transform: scaleX(1); }
+#rcvx-baro .rcvx-bt i.f { background: var(--t); }
+#rcvx-baro.prov .rcvx-bt i.f::after { background: repeating-linear-gradient(135deg, var(--c) 0 5px, var(--t) 5px 8px); }
+#rcvx-baro .rcvx-bl { flex: 0 1 auto; font-size: 12.5px; line-height: 1.3; color: var(--ink2); }
+#rcvx-baro .rcvx-bl b { color: var(--ink); font-weight: 650; }
+#rcvx-baro.none .rcvx-bl { color: var(--mute); }
+@media (prefers-reduced-motion: no-preference) {
+  #rcvx-baro .rcvx-bt i::after { transition: transform .5s cubic-bezier(.3, .7, .2, 1); }
+  #rcvx-baro .rcvx-bt i:nth-child(2)::after { transition-delay: .07s; }
+  #rcvx-baro .rcvx-bt i:nth-child(3)::after { transition-delay: .14s; }
+  #rcvx-baro .rcvx-bt i:nth-child(4)::after { transition-delay: .21s; }
+  #rcvx-baro .rcvx-bt i { transition: background-color .3s; }
+}
+@media (max-width: 899px) { html.rcvx { scroll-padding-top: calc(132px + env(safe-area-inset-top)); } }
+@media print { #rcvx-baro { display: none; } }
+/* <<< RCV-ANIM fi */
+</style>
 </head>
 <body>
 <a class="skiplink" id="skip" href="#main">Salta al contingut</a>
@@ -8728,9 +8781,226 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
   })();
   applyDensity();
   renderMain();
-  window.__RCV = { state: function () { return S; }, assess: function () { return M.assess(allParams()); } };
+  window.__RCV = { state: function () { return S; }, assess: function () { return M.assess(allParams()); },
+    /* Només lectura, per a la capa d'animacions (baròmetre): què falta, ordre de nivells i etiquetes. No calcula res. */
+    read: function () { return { m1: missing(1), m2: missing(2), levels: M.LEVELS, labels: LABELS, isPC: isPC() }; } };
 })();
 
+</script>
+<script id="rcvx-js">
+/* >>> RCV-ANIM (capa d'animacions, només visual) — inici.
+ * Llegeix l'estat i el càlcul de l'app a través de window.__RCV (state, assess, read); no escriu cap valor clínic ni hi altera cap càlcul.
+ * Qualsevol error desactiva la capa i deixa l'app com abans. Per treure-la: esborrar aquest bloc, el <style id="rcvx-css"> i la propietat «read» de window.__RCV. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  function bail() {
+    root.classList.remove('rcvx', 'rcvx-tabs');
+    ['rcvx-baro'].forEach(function (id) { var e = document.getElementById(id); if (e && e.parentNode) e.parentNode.removeChild(e); });
+    Array.prototype.forEach.call(document.querySelectorAll('.rcvx-pill, .rcvx-segpill'), function (e) { if (e.parentNode) e.parentNode.removeChild(e); });
+    Array.prototype.forEach.call(document.querySelectorAll('.rcvx-seg'), function (e) { e.classList.remove('rcvx-seg'); });
+  }
+  try {
+    var R = window.__RCV;
+    if (!R || !R.state || !R.assess || !R.read) return;
+    var tabs = document.getElementById('tabs'), main = document.getElementById('main'), hdr = document.querySelector('header.top');
+    if (!tabs || !main) return;
+    var mqRM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    function reduced() { return !!(mqRM && mqRM.matches); }
+    var canAnim = typeof Element.prototype.animate === 'function';
+    var raf = window.requestAnimationFrame ? window.requestAnimationFrame.bind(window) : function (f) { return setTimeout(f, 16); };
+    root.classList.add('rcvx');
+    function anim(el, kf, opt) { if (!canAnim || reduced() || !el) return null; try { return el.animate(kf, opt); } catch (e) { return null; } }
+    function tr(x, y) { return 'translate3d(' + x + 'px,' + y + 'px,0)'; }
+
+    /* ---------- 1. Pastilla de les pestanyes ---------- */
+    var pill, ghost, ghostBtns = [], lp = null, pa = null, ga = null;
+    (function () {
+      var real = tabs.querySelectorAll(':scope > button'); if (!real.length) return;
+      pill = document.createElement('div'); pill.className = 'rcvx-pill'; pill.setAttribute('aria-hidden', 'true'); pill.style.opacity = '0';
+      ghost = document.createElement('div'); ghost.className = 'rcvx-ghost';
+      Array.prototype.forEach.call(real, function (b) {
+        var c = b.cloneNode(true);
+        ['data-act', 'data-tab', 'aria-current', 'id', 'class'].forEach(function (a) { c.removeAttribute(a); });
+        c.disabled = true; c.tabIndex = -1; ghost.appendChild(c); ghostBtns.push(c);
+      });
+      pill.appendChild(ghost); tabs.appendChild(pill); root.classList.add('rcvx-tabs');
+    })();
+    function placePill(animate) {
+      if (!pill) return;
+      var real = tabs.querySelectorAll(':scope > button'), on = tabs.querySelector(':scope > button.on');
+      if (!on || !on.offsetWidth) { pill.style.opacity = '0'; lp = null; return; }
+      var side = window.getComputedStyle(tabs).position === 'fixed', ix = side ? 0 : 2, iy = side ? 0 : 4;
+      var tr0 = tabs.getBoundingClientRect(), ox = tr0.left + tabs.clientLeft - tabs.scrollLeft, oy = tr0.top + tabs.clientTop - tabs.scrollTop;
+      function rel(el) { var r = el.getBoundingClientRect(); return { l: r.left - ox, t: r.top - oy, w: r.width, h: r.height }; }
+      var ro = rel(on), x = Math.round((ro.l + ix) * 100) / 100, y = Math.round((ro.t + iy) * 100) / 100, w = ro.w - 2 * ix, h = ro.h - 2 * iy;
+      for (var i = 0; i < ghostBtns.length && i < real.length; i++) {
+        var g = ghostBtns[i], rb = rel(real[i]);
+        g.style.left = rb.l + 'px'; g.style.top = rb.t + 'px'; g.style.width = rb.w + 'px'; g.style.height = rb.h + 'px';
+      }
+      var cx = lp ? lp.x : x, cy = lp ? lp.y : y;
+      if (pa && pa.playState === 'running') {
+        try { var m = new DOMMatrix(window.getComputedStyle(pill).transform); cx = m.m41; cy = m.m42; } catch (e) { /* cap */ }
+      }
+      if (pa) { pa.cancel(); pa = null; } if (ga) { ga.cancel(); ga = null; }
+      pill.style.width = w + 'px'; pill.style.height = h + 'px';
+      pill.style.transform = tr(x, y); ghost.style.transform = tr(-x, -y); pill.style.opacity = '1';
+      if (animate && lp && (cx !== x || cy !== y) && Math.abs(lp.w - w) < 1.5 && Math.abs(lp.h - h) < 1.5) {
+        var dist = Math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)), opt = { duration: Math.round(Math.min(800, 430 + dist * 1.0)), easing: 'cubic-bezier(.45,0,.2,1)' };
+        pa = anim(pill, [{ transform: tr(cx, cy) }, { transform: tr(x, y) }], opt);
+        ga = anim(ghost, [{ transform: tr(-cx, -cy) }, { transform: tr(-x, -y) }], opt);
+      }
+      lp = { x: x, y: y, w: w, h: h };
+    }
+    var pendP = false, pendAnim = false, forceNo = false;
+    function schedPill(a, no) {
+      pendAnim = pendAnim || !!a; forceNo = forceNo || !!no;
+      if (pendP) return; pendP = true;
+      raf(function () { pendP = false; var a2 = pendAnim && !forceNo; pendAnim = false; forceNo = false; placePill(a2); });
+    }
+    if (pill) {
+      new MutationObserver(function (ms) { if (ms.some(function (m) { return !pill.contains(m.target); })) schedPill(true); })
+        .observe(tabs, { attributes: true, attributeFilter: ['class'], subtree: true });
+      if (window.ResizeObserver) new ResizeObserver(function () { schedPill(false, true); }).observe(tabs);
+      schedPill(false); setTimeout(function () { schedPill(false, true); }, 250);
+      window.addEventListener('load', function () { schedPill(false, true); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { schedPill(false, true); });
+    }
+
+    /* ---------- 2. Botons segmentats d'una fila ---------- */
+    var segMem = {};
+    function segLabels(seg) { return seg.querySelectorAll(':scope > label'); }
+    function placeSeg(seg, animate) {
+      if (!seg.isConnected) return;
+      var p = seg.__pill, labs = segLabels(seg), chk = seg.querySelector('input:checked');
+      if (!p || !chk || !seg.offsetWidth) { if (p) p.style.display = 'none'; return; }
+      var lab = chk.parentNode, idx = Array.prototype.indexOf.call(labs, lab), x = lab.offsetLeft, w = lab.offsetWidth, h = seg.clientHeight;
+      var from = seg.__idx != null && seg.__idx >= 0 ? seg.__idx : (segMem[seg.__name] != null ? segMem[seg.__name] : -1);
+      p.style.display = ''; p.style.width = w + 'px'; p.style.height = h + 'px'; p.style.transform = tr(x, 0);
+      if (seg.__anim) { seg.__anim.cancel(); seg.__anim = null; }
+      if (animate && from >= 0 && from !== idx && labs[from]) {
+        var fx = labs[from].offsetLeft;
+        seg.__anim = anim(p, [{ transform: tr(fx, 0) }, { transform: tr(x, 0) }], { duration: 300, easing: 'cubic-bezier(.45,0,.2,1)' });
+      }
+      seg.__idx = idx; segMem[seg.__name] = idx;
+    }
+    function decorateSegs() {
+      Array.prototype.forEach.call(main.querySelectorAll('.seg:not(.rcvx-seg):not(.wrap)'), function (seg) {
+        if (segLabels(seg).length < 2) return;
+        var inp = seg.querySelector('input[type=radio]'); if (!inp) return;
+        var p = document.createElement('span'); p.className = 'rcvx-segpill'; p.setAttribute('aria-hidden', 'true');
+        seg.classList.add('rcvx-seg'); seg.appendChild(p); seg.__pill = p; seg.__name = inp.name; seg.__idx = null;
+        placeSeg(seg, true);
+      });
+    }
+    function placeAllSegs() { Array.prototype.forEach.call(main.querySelectorAll('.rcvx-seg'), function (s) { placeSeg(s, false); }); }
+    document.addEventListener('change', function (e) {
+      var t = e.target, s = t && t.closest ? t.closest('.rcvx-seg') : null;
+      if (s) placeSeg(s, true);
+    });
+    document.addEventListener('toggle', function () { placeAllSegs(); }, true);
+
+    /* ---------- 3. Entrada esglaonada del contingut ---------- */
+    function viewKey() { var S = R.state(); return [S.view, S.step, S.txTab, S.gen, S.drugTab, R.read().isPC ? 'pc' : 'm'].join('|'); }
+    var lastKey = null;
+    function units() {
+      var out = [];
+      Array.prototype.forEach.call(main.children, function (c) {
+        if (c.classList.contains('pcw')) Array.prototype.push.apply(out, c.querySelectorAll('.pcw-a, .pcw-b, .pcw-r'));
+        else out.push(c);
+      });
+      return out;
+    }
+    function entrance() {
+      if (reduced() || !canAnim) return;
+      var vh = window.innerHeight || 800, n = 0;
+      units().forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (!r.height || r.top > vh || n > 9) return;
+        anim(el, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: 50 + n * 55, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+        n++;
+      });
+    }
+
+    /* ---------- 4. Baròmetre de risc (només llegeix el que ja calcula l'app) ---------- */
+    var baro, bl, live, segs = [], lastBaroKey = '', liveTimer = null, firstBaro = true;
+    if (hdr) {
+      baro = document.createElement('div'); baro.id = 'rcvx-baro'; baro.hidden = true; baro.className = 'none';
+      baro.innerHTML = '<div class="rcvx-bt" aria-hidden="true"><i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i></div><span class="rcvx-bl"></span><span class="sr" role="status" aria-live="polite" aria-atomic="true"></span>';
+      hdr.appendChild(baro);
+      segs = Array.prototype.slice.call(baro.querySelectorAll('.rcvx-bt i')); bl = baro.querySelector('.rcvx-bl'); live = baro.querySelector('.sr');
+    }
+    function pct1(x) { return (Math.round(x * 10) / 10).toFixed(1).replace('.', ','); }
+    function bText(parts) { bl.textContent = ''; parts.forEach(function (p) { var n = p.b ? document.createElement('b') : document.createTextNode(''); if (p.b) n.textContent = p.t; else n.nodeValue = p.t; bl.appendChild(n); }); }
+    function updateBaro() {
+      if (!baro) return;
+      var S = R.state(), rd = R.read(), vis = S.view === 'risk' && !rd.isPC && S.step <= 3; /* a PC el baròmetre és el velocímetre en directe del resultat */
+      baro.hidden = !vis; if (!vis) return;
+      var out = null; try { out = R.assess(); } catch (e) { out = null; }
+      var kind = 'none', idx = -1, prov = false, miss = rd.m1.concat(rd.m2);
+      if (out && out.status === 'categoria_a_priori' && out.final && !rd.m1.length) { idx = rd.levels.indexOf(out.final.level); if (idx >= 0) kind = 'apriori'; }
+      else if (out && out.status === 'calculat' && out.final && !miss.length) {
+        idx = S.override != null ? S.override : rd.levels.indexOf(out.final.level);
+        if (idx >= 0) { kind = 'score2'; prov = S.step <= 3; }
+      }
+      var parts, speak = '';
+      if (kind === 'score2') {
+        parts = [{ b: 1, t: rd.labels[idx] }, { t: ' · ' + out.model.model + ' ' + pct1(out.pure.riskPct) + ' %' + (S.override != null ? ' · editada' : '') + (prov ? ' · provisional' : '') }];
+        speak = 'Risc cardiovascular ' + (prov ? 'provisional: ' : ': ') + rd.labels[idx];
+      } else if (kind === 'apriori') {
+        parts = [{ b: 1, t: rd.labels[idx] }, { t: ' · categoria a priori, sense SCORE2' }];
+        speak = 'Categoria de risc a priori: ' + rd.labels[idx];
+      } else if (out && out.status === 'fora_de_rang' && !miss.length) {
+        parts = [{ t: 'SCORE2 no aplicable amb aquests valors' }];
+      } else {
+        parts = [{ t: 'Risc: ' }, { b: 1, t: 'falten dades' }, { t: miss.length ? ' (' + miss.slice(0, 3).join(', ') + (miss.length > 3 ? '…' : '') + ')' : '' }];
+      }
+      baro.className = (kind === 'none' ? 'none' : '') + (prov ? ' prov' : '');
+      bText(parts);
+      segs.forEach(function (s, i) { s.classList.toggle('f', kind !== 'none' && i <= idx); });
+      var key = kind + idx + (prov ? 'p' : '');
+      if (key !== lastBaroKey) {
+        var wasFirst = firstBaro; lastBaroKey = key; firstBaro = false;
+        if (speak && !wasFirst) { clearTimeout(liveTimer); liveTimer = setTimeout(function () { live.textContent = speak; }, 900); }
+      }
+    }
+    var pendB = false;
+    function schedBaro() { if (pendB) return; pendB = true; raf(function () { pendB = false; try { updateBaro(); } catch (e) { /* cap */ } }); }
+    ['input', 'change', 'click'].forEach(function (ev) { document.addEventListener(ev, function () { setTimeout(schedBaro, 0); }); });
+
+    /* ---------- 5. Moviment suau del punt del velocímetre en directe (PC) ---------- */
+    var gdSeen = null, gdPrevF = null;
+    function checkGauge() {
+      var d = document.getElementById('gdot');
+      if (!d) { gdSeen = null; gdPrevF = null; return; }
+      if (d === gdSeen) return;
+      gdSeen = d;
+      var f = +d.getAttribute('data-f'), pf = gdPrevF; gdPrevF = f;
+      if (pf == null || reduced() || Math.abs(f - pf) < 0.002) return;
+      if (Math.abs(+d.getAttribute('cx') - 48) < 0.6 && f > 0.01) return; /* l'app ja l'anima des de l'esquerra */
+      var t0 = null;
+      function step(ts) {
+        if (!d.isConnected) return;
+        if (t0 == null) t0 = ts;
+        var k = Math.min((ts - t0) / 450, 1), e = 1 - Math.pow(1 - k, 3), a = Math.PI * (1 - (pf + (f - pf) * e));
+        d.setAttribute('cx', (160 + 112 * Math.cos(a)).toFixed(1)); d.setAttribute('cy', (150 - 112 * Math.sin(a)).toFixed(1));
+        if (k < 1) raf(step);
+      }
+      raf(step);
+    }
+
+    /* ---------- Observadors i inici ---------- */
+    new MutationObserver(function (ms) {
+      var swapped = ms.some(function (m) { return m.target === main && m.type === 'childList'; });
+      if (swapped) { var k = viewKey(); if (k !== lastKey) { lastKey = k; entrance(); } }
+      decorateSegs(); checkGauge(); schedBaro();
+    }).observe(main, { childList: true, subtree: true });
+    window.addEventListener('resize', function () { schedPill(false, true); placeAllSegs(); schedBaro(); });
+    lastKey = viewKey();
+    decorateSegs(); updateBaro(); entrance();
+  } catch (err) { bail(); if (window.console && console.warn) console.warn('RCV-ANIM desactivat:', err && err.message); }
+})();
+/* <<< RCV-ANIM fi */
 </script>
 </body>
 </html>
