@@ -17,6 +17,7 @@
 <meta name="author" content="Aleix Serralonga Fustier">
 <meta name="copyright" content="© 2026 Aleix Serralonga Fustier. Tots els drets reservats.">
 <title>Calculadora RCV</title>
+<meta name="claude:search" content="Calculadora de risc cardiovascular en una sola pàgina, sense connexió, amb pestanyes de risc, teràpia, fàrmacs, genètica i analítica. Es posen dades del pacient i es veu el nivell de risc amb un velocímetre i els objectius de colesterol LDL. Aspecte net verd-blau amb quatre nivells de color i icona.">
 <style>
 :root {
   --paper: #EDF1F0;
@@ -166,8 +167,6 @@ details.country .body { padding-bottom: 14px; }
 .gauge .pct { font-family: var(--num); font-size: 54px; font-weight: 600; fill: var(--ink); font-variant-numeric: lining-nums; }
 .gauge .sub { font-size: 12.5px; fill: var(--mute); }
 .gauge .tick { font-size: 12.5px; fill: var(--ink2); font-variant-numeric: tabular-nums; }
-.gcap { text-align: center; margin: -2px 0 0; font-size: 13.5px; color: var(--mute); }
-.pure-line { display: flex; justify-content: center; margin: 12px 0 4px; }
 .bands { display: flex; gap: 6px; margin: 14px 0 0; }
 .bands > div { flex: 1; border-radius: 8px; padding: 8px 8px 8px 10px; font-size: 12.5px; line-height: 1.3; background: var(--t); position: relative; }
 .bands > div.on { box-shadow: inset 0 0 0 2px var(--c); }
@@ -428,8 +427,6 @@ details.rx-sd > p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink2); }
 }
 
 /* Sessió 15: vista per dosi i objectius secundaris (només classes, sense estils en línia) */
-.legend.more2 { margin-top: 10px; }
-.legend.more2 > summary { font-weight: 600; }
 .dosev table.cmp th .hint { display: block; margin: 2px 0 0; font-weight: 400; }
 .dosev h4.fgh { margin-top: 14px; }
 .dlbydose { margin-top: 8px; }
@@ -444,10 +441,9 @@ details.rx-sd > p { margin: 2px 0 0; font-size: 12.5px; color: var(--ink2); }
 .rx-op.ok .o-r { color: var(--accent); }
 
 /* Sessió 25: etiquetes de camp (obligatori / necessari per a la teràpia / opcional), reducció per principi actiu i estimació de no-HDL/apoB */
-.req { font-weight: 650; color: #9A2F2F; font-size: 12.5px; letter-spacing: .01em; }
-.rec { font-weight: 600; color: #8A5A00; font-size: 12.5px; }
+.req { font-weight: 700; color: #8B1A2B; font-size: 12.5px; letter-spacing: .01em; } /* S73 (C1): granate, ΔE2000 ≥13 dels quatre colors de risc (visió normal, protanopia, deuteranopia; 11 en tritanopia); 9,2:1 sobre blanc, 7,8:1 sobre --soft */
+.rec { font-weight: 600; color: var(--mute); font-size: 12.5px; } /* S73 (C1): gris-blau neutre; vermell i ambre queden només per al risc i els errors */
 .opt { font-weight: 400; color: var(--mute); font-size: 12.5px; }
-.legendreq { margin: 4px 0 10px; }
 .partsl { margin: 4px 0 4px; padding-left: 18px; font-size: 12.5px; color: var(--ink2); }
 .partsl li { margin: 3px 0; }
 .partsl .pe { font-weight: 650; color: var(--ink); }
@@ -557,11 +553,6 @@ details.ii > p { margin: 2px 0 6px; }
 .rx-ib { padding: 2px 0 4px; }
 .rx-ib > :first-child { margin-top: 0; }
 /* Avís de fonts: una línia amb ⚠ sempre visible */
-details.flagsd { margin: 0 0 8px; }
-details.flagsd > summary { display: flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; font-weight: 600; color: #8A4D06; padding: 6px 0; }
-details.flagsd > summary::-webkit-details-marker { display: none; }
-details.flagsd > summary::after { content: "▾"; margin-left: auto; color: var(--accent); }
-details.flagsd[open] > summary::after { content: "▴"; }
 /* Fàrmacs i evidència (provisional) */
 details.refbox { margin-top: 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; padding: 0 12px; }
 details.refbox > summary { font-weight: 650; padding: 12px 0; }
@@ -733,9 +724,7 @@ button.gsi { cursor: pointer; }
   .rs-hero { display: grid; grid-template-columns: minmax(0, 270px) minmax(0, 1fr); column-gap: 22px; align-items: center; margin: 6px 0 2px; }
   .rs-g { min-width: 0; }
   .rs-hero .gauge { max-width: 270px; margin: 0 auto; }
-  .rs-hero .gcap { font-size: 12px; line-height: 1.3; }
   .rs-k { min-width: 0; }
-  .rs-k .pure-line { justify-content: flex-start; margin: 0 0 8px; }
   .rs-k .bands { margin: 0; max-width: none; flex-direction: column; gap: 4px; }
   .rs-k .bands > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; }
   .rs-k .legend { margin-top: 4px; }
@@ -804,11 +793,18 @@ button.gsi { cursor: pointer; }
   .sheet-bg:not([hidden]) .sheet-p { animation: sheetIn .22s ease-out; }
   @keyframes sheetIn { from { transform: translateX(28px); opacity: .5; } to { transform: none; opacity: 1; } }
 }
-/* Pantalles àmplies (≥1500 px): Pacient i exclusions | Dades clíniques | Resultat, tot a la vista (sessió 38) */
-@media (min-width: 1500px) {
+/* Pantalles àmplies: Pacient i exclusions | Dades clíniques | Resultat, tot a la vista (sessió 38; des de 1200 px a la sessió 72, decisió 268) */
+@media (min-width: 1280px) {
   .pcw { grid-template-columns: minmax(0, .85fr) minmax(0, .85fr) minmax(0, 1.3fr); column-gap: 32px; }
   .pcw-l { display: contents; }
   .pcw-a, .pcw-b { min-width: 0; }
+}
+/* S72: de 1280 a 1499 px, columnes repartides perquè els camps i les franges no es tallin */
+@media (min-width: 1280px) and (max-width: 1499px) {
+  .pcw { grid-template-columns: minmax(0, .74fr) minmax(0, .96fr) minmax(0, 1.3fr); column-gap: 24px; }
+  .pcw-r .rs-hero { grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; }
+  .pcw-r .rs-k .bands > div { white-space: nowrap; }
+  .pcw-a .h2row h2, .pcw-b .h2row h2 { font-size: 22px; }
 }
 @media (max-width: 1199px) {
   .rs-hero { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
@@ -845,11 +841,6 @@ button.gsi { cursor: pointer; }
   .fpair { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
   .fpair > .fld { display: block; grid-row: auto; }
 }
-.leadrow { display: flex; align-items: flex-start; gap: 4px; }
-.leadrow > .lead { margin: 0 0 8px; flex: 1 1 0; min-width: 0; }
-.leadrow > details.ii { flex: 0 0 auto; margin-left: 0; }
-.leadrow > details.ii[open] { flex: 1 1 100%; }
-.leadrow { flex-wrap: wrap; }
 .goalsec .legend.ovr { margin-top: 6px; }
 .legend.ovr > summary { font-size: 13.5px; font-weight: 600; }
 .legend.ovr .override { margin-top: 2px; }
@@ -917,7 +908,6 @@ button.gsi { cursor: pointer; }
   .rs-hero .gauge { max-width: 168px; margin: 0; }
   .rs-hero .gauge .tick, .rs-hero .gauge .sub { font-size: 20px; }
   .rs-k { min-width: 0; }
-  .rs-k .pure-line { justify-content: flex-start; margin: 0 0 6px; }
   .rs-k .chip { font-size: 13px; }
   .rs-k .bands { margin: 0; flex-direction: column; gap: 3px; }
   .rs-k .bands > div { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 4px 8px; }
@@ -983,12 +973,12 @@ button.gsi { cursor: pointer; }
 .seg:not(.sm) label { display: flex; }
 .seg:not(.sm) span { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 0; padding-block: 0; }
 /* ⓘ: es queda al seu lloc en obrir-se; el text surt en una targeta flotant sota la fila (cap salt de la pantalla) */
-.h2row, .leadrow, .cond-h, .needrow { position: relative; }
-.h2row details.ii[open], .leadrow > details.ii[open], .cond-h details.ii[open] { display: inline-block; flex: 0 0 auto; margin: 0; }
+.h2row, .cond-h, .needrow { position: relative; }
+.h2row details.ii[open], .cond-h details.ii[open] { display: inline-block; flex: 0 0 auto; margin: 0; }
 .needrow details.ii[open] { display: inline-block; flex: 0 0 auto; margin: 0 0 0 6px; }
-.h2row details.ii[open] > summary, .leadrow > details.ii[open] > summary, .cond-h details.ii[open] > summary, .needrow details.ii[open] > summary { background: var(--soft); }
-.h2row details.ii[open] > p, .leadrow > details.ii[open] > p, .cond-h details.ii[open] > p, .needrow details.ii[open] > p { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; margin: 4px 0 0; padding: 10px 12px; background: #fff; border: 1.5px solid var(--accent); border-radius: 10px; box-shadow: 0 10px 28px rgba(14, 48, 60, .22); max-height: 62vh; overflow-y: auto; font-size: 14px; line-height: 1.4; }
-.h2row details.ii.up > p, .leadrow > details.ii.up > p, .cond-h details.ii.up > p, .needrow details.ii.up > p { top: auto; bottom: 100%; margin: 0 0 4px; }
+.h2row details.ii[open] > summary, .cond-h details.ii[open] > summary, .needrow details.ii[open] > summary { background: var(--soft); }
+.h2row details.ii[open] > p, .cond-h details.ii[open] > p, .needrow details.ii[open] > p { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; margin: 4px 0 0; padding: 10px 12px; background: #fff; border: 1.5px solid var(--accent); border-radius: 10px; box-shadow: 0 10px 28px rgba(14, 48, 60, .22); max-height: 62vh; overflow-y: auto; font-size: 14px; line-height: 1.4; }
+.h2row details.ii.up > p, .cond-h details.ii.up > p, .needrow details.ii.up > p { top: auto; bottom: 100%; margin: 0 0 4px; }
 
 /* ===== Sessió 41: camp d'Agatston (CAC) dins de la targeta Modificadors ===== */
 /* `.country input[type=text]` (camps de text de les targetes plegables) guanyava a `.num input`: el camp numèric del CAC tenia doble vora. */
@@ -1115,6 +1105,8 @@ details.mg { margin: 0 0 8px; }
 .eff .effv { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 7px; }
 .eff .effp { font-family: var(--num); font-size: 24px; font-weight: 600; line-height: 1.05; font-variant-numeric: lining-nums; }
 .dtags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+/* S73 (C2): si els ajustos no canvien res i la categoria no s'ha editat, una sola columna */
+.eff.one { grid-template-columns: minmax(0, 1fr); }
 .dtag { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 650; border: 1.5px solid transparent; }
 .dtag.none { background: #EEF2F3; color: var(--ink2); border-color: #D5DEE0; }
 .dtag.pct { background: #E2EEF1; color: var(--accent-d); border-color: #BCD5DC; }
@@ -1129,7 +1121,6 @@ details.mg { margin: 0 0 8px; }
 .chipb.on b { color: #fff; }
 .chipb:disabled { opacity: .5; cursor: not-allowed; }
 .chipb:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 1px; }
-.legend.flat .legh { font-size: 15px; margin: 4px 0 6px; }
 #eth-wrap { margin: 0 0 10px; }
 details.mg + #eth-wrap, #eth-wrap + details.mg { margin-top: 0; }
 
@@ -1297,12 +1288,8 @@ table.ethtab tr[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .tierd > summary { padding: 8px 2px; min-height: 44px; font-size: 14px; border-bottom: 1.5px solid var(--line); }
 .tierd[open] > summary { border-bottom: 1.5px solid var(--line); }
 .tierd .rxl { padding: 8px 0 4px; }
-.fundline { margin: 2px 0 6px; }
 .needrow { flex-wrap: nowrap; }
 .needrow .need { flex: 1 1 auto; min-width: 0; }
-.fundline { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; }
-.fundline details.fundd { margin: 0; }
-.fundline .frow { display: inline-flex; }
 
 /* Sessió 46 (petició 335): targeta «Risc residual» a dalt a la dreta d'Objectiu */
 #sec-nonhdl.calc::placeholder { font-style: italic; font-weight: 700; color: var(--ink2); opacity: 1; }
@@ -1339,7 +1326,6 @@ table.ethtab tr[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .rr-t { font-size: 13px; font-weight: 700; }
 .rr-s { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 650; color: var(--ink2); }
 .rrtile.warn .rr-s { color: var(--warn-ink); }
-.rr-d { flex: none; font-size: 12px; font-weight: 600; color: var(--accent); }
 .rr-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 2px; }
 .rrc { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .rrl { font-size: 12.5px; font-weight: 650; color: var(--ink2); white-space: nowrap; }
@@ -1355,8 +1341,7 @@ table.ethtab tr[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
   .gt small.gmin { white-space: nowrap; font-size: 11.5px; }
   .gt-ldl b { white-space: nowrap; }
 }
-#sec-box > summary { display: none; }
-#sec-box > summary::-webkit-details-marker { display: none; }
+/* S71 (bloc 1): #sec-box és una fila del «Més informació» de Teràpia a PC; ja no s'amaga el seu resum. */
 
 /* S47: Tractament actual = LDL actual → frase de reducció → LDL basal; a sota, els fàrmacs un sota l'altre (tots els amples) */
 .card.cur .cured { display: block; margin: 0; }
@@ -1472,8 +1457,6 @@ table.ethtab tr[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 .rx-i { margin-left: auto; }
 .rx-i > summary { width: 32px; height: 32px; }
 .rx-i[open] { flex: 0 0 100%; margin-left: 0; }
-.fundline .fchip { font-size: 12px; padding: 2px 8px; }
-.fundline details.fundd > summary { font-size: 12.5px; }
 .needrow .need { font-size: 15px; }
 /* S48: targetes més baixes (ⓘ a la fila de la via; «+N alternatives» sota) i risc residual visible a dalt quan és plegat (mòbil; el DOM no canvia: PC i tests) */
 .rx { gap: 2px; padding: 7px 9px; }
@@ -1485,7 +1468,6 @@ table.ethtab tr[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 @media (max-width: 899px) {
   .tx-r.txp:not([hidden]) { display: flex; flex-direction: column; }
   .tx-r .htgcard:not([open]) { order: -1; margin: 0 0 6px; }
-  .fundline { margin: 0 0 4px; }
   .optbar { margin-bottom: 4px; }
 }
 
@@ -1800,7 +1782,6 @@ table.mx { width: 100%; border-collapse: separate; border-spacing: 0; table-layo
 .mx-lgl { list-style: none; margin: 0 0 6px; padding: 0; display: grid; gap: 4px; font-size: 13.5px; }
 .mx-lgi { display: inline-block; min-width: 38px; margin-right: 6px; padding: 0 4px; text-align: center; font-weight: 700; border-radius: 6px; border: 1.5px solid #9BCDB2; background: #E8F5EC; color: #1F7050; }
 .mx-lgi.dash { border: 1.5px dashed #8FA3AA; background: #F4F6F6; color: var(--ink2); }
-.mx-lgd { margin: 4px 0 0; }
 
 /* ===== S64 (decisions 239–241): Matriu per defecte i primer botó; «+N alternatives» com a píndola visible; capçalera d'Opcions en dues files (reducció / «de X mg/dL») ===== */
 .rx-m .alt { align-self: flex-start; padding: 2px 10px; border-radius: 999px; border: 1.5px solid var(--accent); background: #E3F0F3; color: var(--accent-d); font-size: 13px; font-weight: 700; white-space: nowrap; }
@@ -1830,6 +1811,140 @@ table.mx { width: 100%; border-collapse: separate; border-spacing: 0; table-layo
  * + pestanyes (--tabh) a baix (mòbil i tauleta); a PC, barra d'accions fixa ~117 px a baix. Marge de seguretat inclòs. */
 html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-padding-bottom: calc(var(--tabh) + 76px); }
 @media (min-width: 900px) { html { scroll-padding-top: 70px; scroll-padding-bottom: 150px; } }
+
+/* ===== S71 (bloc 1, decisió 265): a PC la matriu té la mateixa columna única «Anticòs» que el mòbil. De 900 a 1099 px la columna de la base oral
+ * s'estreny perquè les capçaleres («Àc. bempèdic», «Inclisiran») no es trenquin a mitja paraula. ===== */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .mx thead .mx-c0 { width: 25%; }
+}
+/* S71 (bloc 2 de la paritat, decisió 266): a PC, com al mòbil, les ajudes dels camps i de les situacions són a l'ⓘ (els avisos i errors es continuen veient). */
+.fld[data-k] > .hint:not(.warn):not(.err) { display: none; }
+.cond .sub > p.hint { display: none; }
+#pc-res #res-adj > .effwrap { margin-top: 10px; }
+/* S71 (bloc 4 de la paritat): J-1, la densitat només té efecte al mòbil (a PC no es mostra); J-2, a PC els commutadors d'Ajustos no ocupen tota la columna. */
+@media (min-width: 900px) {
+  #set-dens { display: none; }
+  .setcard .seg { max-width: 360px; }
+}
+/* S71 (bloc 5): Resultat de PC amb categoria a priori */
+.apri-line { display: flex; align-items: center; gap: 10px; margin: 8px 0 2px; }
+.apri-line .lab { margin: 0; }
+/* S71 (T-5): a PC el velocímetre de Teràpia és tocable com al mòbil (obre el full de categories) i va a l'esquerra de la franja d'objectius. */
+@media (min-width: 900px) {
+  .tx-top { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); column-gap: 28px; align-items: center; }
+  .tx-top > * { grid-column: 1 / -1; }
+  .tx-top > .tx-hero { grid-column: 1; grid-row: 1 / span 3; }
+  .tx-top > .goalwrap { grid-column: 2; }
+  .tx-top > .srcn { grid-column: 2; margin: 0; }
+  .tx-top .tx-hero .rs-hero, .tx-top .tx-hero { margin: 0; }
+  .tx-hero .gauge { max-width: 190px; }
+  .tx-hero { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); column-gap: 14px; }
+  .tx-hero .rs-k .bands > div { padding: 4px 8px; }
+  .tx-top #goal5 { flex-wrap: wrap; }
+}
+@media (min-width: 900px) {
+  .tx-top .goalbar { grid-template-columns: repeat(3, minmax(0, 150px)); }
+  .tx-top #goal5 { min-width: 0; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .tx-top { grid-template-columns: minmax(0, 330px) minmax(0, 1fr); column-gap: 16px; }
+  .tx-hero { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); }
+  .tx-hero .gauge { max-width: 150px; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .tx-top .rr-cells { flex: 1 1 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .tx-top .rrc { flex-direction: column; align-items: stretch; gap: 2px; }
+}
+
+/* S72 (bloc 1 de scroll a PC, decisió 268): menys alçada a Risc */
+@media (min-width: 900px) {
+  #live1 .ex-none { display: none; }
+  .pcw-r > .sec.ftr { padding-top: 6px; padding-bottom: 6px; }
+  .pcw-r > .sec.ftr .fine { margin: 2px 0; }
+  #main:has(> .pcw) { padding-bottom: 0; } /* el panell de resultat ja fa l'alçada de la finestra */
+}
+
+/* S72 (bloc 2 de scroll a PC, decisió 268): Teràpia més compacta a PC; el mòbil no canvia */
+@media (min-width: 900px) {
+  /* T-2: franja d'objectiu d'una sola fila (velocímetre més petit + franges | rajoles) */
+  .tx-top { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); margin-bottom: 12px; }
+  .tx-hero .gauge { max-width: 150px; }
+  .tx-hero { grid-template-columns: minmax(0, 150px) minmax(0, 1fr); }
+  .tx-top:not(:has(> .tx-hero)) { display: block; } /* categoria a priori o entrada directa: sense columna buida */
+  .tx-top:not(:has(> .tx-hero)) > .srcn { margin: 0 0 6px; }
+  /* T-3: risc residual a la columna esquerra, damunt del tractament actual */
+  .tx-l > .rrtile { margin: 0 0 10px; }
+  .tx-l .rr-cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .tx-l .rrc { min-width: 0; display: flex; flex-direction: column; align-items: stretch; gap: 2px; }
+  .tx-l .rrn input { height: 40px; }
+  .card.cur .tx-cols .pills .pill span { padding-inline: 8px; font-size: 14px; white-space: nowrap; }
+  .tx-l .rrn, .tx-l .rrn input { min-width: 0; width: 100%; }
+  /* T-4: Ezetimiba · Àc. bempedoic · iPCSK9 en una fila */
+  .card.cur .tx-cols .pills { flex-direction: row; }
+  .card.cur .tx-cols .pills .pill { flex: 1 1 0; width: auto; min-width: 0; }
+  .card.cur .fld.sit { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .card.cur .fld.sit > .lab { flex: 1 1 100%; margin: 0; }
+  .card.cur .fld.sit > .pills { margin: 0; flex: 0 1 auto; min-width: 0; }
+  .card.cur .fld.sit > .pills.pi-int .pill { width: auto; }
+  /* T-5: les cel·les de la matriu mantenen els 44 px tàctils (criteri de la S61); només s'ajusta l'espai entre files */
+  .mx tbody td { padding: 1px 2px; }
+  .mx tbody th.mx-rl { padding-top: 1px; padding-bottom: 1px; }
+  /* T-6: l'ⓘ del bloc de TG al costat del títol */
+  #htg-opt > h4.fgh { display: inline; }
+  #htg-opt > details.ii { margin-left: 4px; }
+  #htg-opt > details.ii[open] { display: block; margin: 4px 0 0; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .tx-top { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  .tx-hero { grid-template-columns: minmax(0, 130px) minmax(0, 1fr); }
+  .tx-hero .gauge { max-width: 130px; }
+  .card.cur .tx-cols .pills .pill span { white-space: normal; }
+}
+
+/* S72 (bloc 3 de scroll a PC, decisió 268): Fàrmacs · Per situació més compacte a PC; el mòbil no canvia */
+.dsg { display: contents; } /* al mòbil, els botons es comporten com abans (fills directes) */
+@media (min-width: 900px) {
+  .h2row .dsw-pc { margin-left: auto; flex: 0 1 380px; min-width: 0; }
+  .h2row .dsw-pc .gensw.dtab { width: 100%; max-width: 380px; }
+  #sit-in .mxc { flex-direction: row; flex-wrap: wrap; min-height: 40px; gap: 2px 6px; padding: 3px 4px; }
+  #sit-in .mxn { min-height: 40px; }
+  #sit-in .dsg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  #sit-in .dsg > .dsb { margin: 0; }
+}
+
+/* S72 (bloc 4 de scroll a PC, decisió 268): títol i franja de pacient en una sola barra; menys marge superior */
+@media (min-width: 900px) {
+  #app { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; }
+  #app > * { grid-column: 1 / -1; min-width: 0; }
+  #app > .top:has(+ .strip:not([hidden])) { grid-column: 1; padding-right: 20px; border-bottom: 1px solid var(--line); }
+  #app > .strip:not([hidden]) { grid-column: 2; position: sticky; top: 0; z-index: 5; align-self: stretch; padding-left: 0; background: var(--sheet); }
+  #app > .strip:not([hidden]) .strip-in { padding-left: 16px; border-left: 1px solid var(--line); }
+  main { padding-top: 16px; }
+}
+
+/* S72 (bloc 5 de scroll a PC, D-4 i nota a priori): a PC la nota groga de categoria a priori de la columna Pacient no es mostra (categoria i motius són al Resultat) */
+.apri-why { margin: 2px 0 4px; padding-left: 18px; font-size: 13px; line-height: 1.35; color: var(--ink2); }
+.apri-why li { margin: 0; }
+@media (min-width: 900px) {
+  #live1 .ap-note { display: none; }
+}
+
+/* S73 (C3): barra «LDL actual → objectiu» sota les rajoles d'objectius (només si LDL > objectiu; sempre en mg/dL).
+   Posicions amb atributs SVG (x, width), sense estils en línia (CSP). */
+.ldlbar { margin: 8px 0 0; padding: 8px 10px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; font-size: 12.5px; color: var(--ink2); }
+.ldlbar .lb-t { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; }
+.ldlbar .lb-t b { color: var(--ink); font-family: var(--num); font-size: 15px; font-weight: 600; font-variant-numeric: lining-nums; }
+.ldlbar .lb-track { position: relative; height: 10px; border-radius: 5px; background: var(--soft); margin: 9px 2px 3px; }
+.ldlbar .lb-fill { position: absolute; inset: 0; overflow: hidden; border-radius: 5px; }
+.ldlbar .lb-fill svg, .ldlbar .lb-goal { position: absolute; left: 0; width: 100%; display: block; overflow: visible; }
+.ldlbar .lb-fill svg { top: 0; height: 100%; }
+.ldlbar .lb-fill rect { fill: var(--accent); }
+.ldlbar .lb-goal { top: -4px; height: 18px; }
+.ldlbar .lb-goal line { stroke: var(--ink); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+.ldlbar .lb-cap { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--mute); margin-top: 5px; }
+/* Al mòbil la barra només surt a Teràpia (el Resultat del mòbil manté el criteri de no fer scroll a 393×852, S45b) */
+@media (max-width: 899px) { .goalsec .ldlbar { display: none; } }
+@media print { .ldlbar { break-inside: avoid; } }
 
 </style>
 </head>
@@ -5214,7 +5329,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       ascvd: false, rec: false, poly: false, dm: false, dmType: '2', dmYears: null, dmLod: false, dmMaj: 0, dmSubcl: false, dmEarly: false,
       ckd: false, egfr: null, acr: null, fh: false, fhN: 0, fhPre: false,
       smoker: null, sbp: null, dbp: null, tc: null, hdl: null, ldl: null, lpa: null, tg: null,
-      country: SAVED.practice || 'Espanya', countryOpen: false, modsOpen: false, mg: {}, ovrOpen: false, legOpen: false, mods: {}, cac: null, cacRace: 'white', override: null,
+      country: SAVED.practice || 'Espanya', countryOpen: false, modsOpen: false, mg: {}, legOpen: false, mods: {}, cac: null, cacRace: 'white', override: null,
       ethnic: '', origin: '', tx: freshTx(), moreOpen: false,
       dir: { idx: null, clin: false, ckd: false, egfr: null, acr: null }, tierOpen: {}, mxOpen: null, drugTab: 'sit', dl: freshDl(), gen: 'dlcn', mo: freshMo(), sec: { nonHdl: null, apoB: null, open: false }, doseOpen: false, lc: { tc: null, hdl: null, tg: null, unit: 'mgdl', used: null, calc: null } };
   }
@@ -5496,8 +5611,8 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
   }
   /* S39 (decisió 110): al mòbil les descripcions de cada situació són a un ⓘ i la fila només porta el títol. */
   function cond(key, title, desc, subHTML, info) {
-    var cp = !isPC(), more = cp ? [desc, info].filter(Boolean).join(' ') : '';
-    return '<div class="cond"><div class="cond-h">' + chk('c-' + key, key, title, cp ? '' : desc, S[key], 'data-sub="sub-' + key + '"') +
+    var more = [desc, info].filter(Boolean).join(' '); /* S71 (decisió 266): també a PC */
+    return '<div class="cond"><div class="cond-h">' + chk('c-' + key, key, title, '', S[key], 'data-sub="sub-' + key + '"') +
       (more ? leadInfo('Més informació: ' + title, more) : '') + '</div>' +
       '<div class="sub" id="sub-' + key + '"' + (S[key] ? '' : ' hidden') + '>' + subHTML + '</div></div>';
   }
@@ -5516,6 +5631,10 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
    * El títol es queda al DOM com a encapçalament només per a lectors de pantalla (h2.stp-h2). A PC no hi ha barra de passos: els títols i l'ⓘ de cada columna no canvien. */
   function stepInfo(k) {
     if (isPC()) return null;
+    return stepInfoTxt(k);
+  }
+  /* S71 (decisió 266): el text d'ajuda de cada pas és el mateix al mòbil (barra de passos) i a PC (ⓘ al costat del títol de cada columna). */
+  function stepInfoTxt(k) {
     if (k === 1) return ['Ajuda sobre aquest pas', 'Indica sexe i edat, i marca les situacions que apliquen. Si n’hi ha alguna, SCORE2 no s’usa i es mostra la categoria de risc a priori. ' + LEG_REQ];
     if (k === 2) {
       var notes = '<b>PAS:</b> pressió sistòlica actual, amb o sense tractament. <b>PAD:</b> només serveix per detectar PA ≥180/110 mmHg. <b>LDL:</b> necessari per a l’objectiu i el % de reducció. <b>Lp(a):</b> si supera 180 mg/dL no es calcula SCORE2 (criteri XULA); per sobre de 50 mg/dL compta com a modificador.';
@@ -5534,7 +5653,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     var FH2 = 'Si hi ha sospita però no diagnòstic, el test DLCN (a l’inici) ho aclareix.';
     var h = cp
       ? '<h2 class="stp-h2">Pacient i exclusions</h2>'
-      : '<h2>Pacient i exclusions</h2><div class="leadrow"><p class="lead">Si marques alguna situació, SCORE2 no s’usa i es mostra la categoria a priori.</p>' + leadInfo('Què vol dir obligatori i opcional', legReq) + '</div>';
+      : '<div class="h2row"><h2>Pacient i exclusions</h2>' + leadInfo('Pacient i exclusions', stepInfoTxt(1)[1]) + '</div>';
     h += '<div class="sec"><div class="fpair"><div class="fld"><span class="lab" id="lab-sex">Sexe' + tag('req') + '</span>' + seg('sex', [['M', 'Home'], ['F', 'Dona']], S.sex) + '</div>' + fieldHTML('age', 'Edat', '') + '</div></div>';
     h += '<div class="sec"><h3>Situacions on no s’usa SCORE2</h3>';
     h += cond('ascvd', 'Malaltia cardiovascular ateromatosa establerta', 'Infart, SCA, revascularització, ictus isquèmic no embòlic o AIT, placa >50 % a l’ecografia, arteriopatia perifèrica (ITB <0,9) o aneurisma d’aorta.',
@@ -5565,10 +5684,11 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     if (young && !ex.excluded) return h;
     if (ex.excluded) {
       var dmOver70 = S.dm && S.age >= 70 && !S.ascvd, lv = ex.level;
-      h += note('warn', '<p>Categoria a priori: ' + chip(lv) + '</p><ul>' + ex.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul><p>' +
+      var apn = note('warn', '<p>Categoria a priori: ' + chip(lv) + '</p><ul>' + ex.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul><p>' +
         (dmOver70 ? 'Amb 70 anys o més i diabetis es calcula SCORE2-OP amb la diabetis com a predictor; la categoria final és la més alta de les dues.' : 'No es calcularà SCORE2.') + '</p>');
+      h += dmOver70 ? apn : '<div class="ap-note">' + apn + '</div>'; /* S72 (bloc 5): a PC la categoria i els motius són al Resultat (aprioriPcHTML) */
     } else if (S.sex && S.age != null) {
-      h += note('', '<p>Cap exclusió marcada. Continua per calcular ' + (S.age >= 70 ? 'SCORE2-OP' : 'SCORE2') + '.</p>');
+      h += '<div class="ex-none">' + note('', '<p>Cap exclusió marcada. Continua per calcular ' + (S.age >= 70 ? 'SCORE2-OP' : 'SCORE2') + '.</p>') + '</div>'; /* S72 (R-2): a PC no es mostra */
     }
     ex.notes.forEach(function (n) { h += note(noteKind(n), '<p>' + (noteKind(n) ? '<b>Font de l’ajust.</b> ' : '') + esc(n) + '</p>'); });
     return h;
@@ -5711,7 +5831,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       /* S39 (decisió 110) + S56 (decisió 202): al mòbil tot el text d'ajuda és a l'ⓘ de la barra de passos (stepInfo); cap títol visible ni explicació sota els camps. */
       h = '<h2 class="stp-h2">Dades clíniques</h2>';
     } else {
-      h = '<h2>Dades clíniques</h2><div class="leadrow"><p class="lead">' + leadTxt + ' Toca la unitat per canviar-la (mg/dL ⇄ mmol/L).</p>' + leadInfo('Què vol dir obligatori i necessari', legTag) + '</div>';
+      h = '<div class="h2row"><h2>Dades clíniques</h2>' + leadInfo('Dades clíniques', stepInfoTxt(2)[1]) + '</div>';
     }
     h += '<div class="sec">';
     var smk = '<div class="fld"><span class="lab" id="lab-smoker">Fumador actiu' + tag('req') + '</span>' + seg('smoker', [['no', 'No'], ['yes', 'Sí']], S.smoker == null ? '' : (S.smoker ? 'yes' : 'no')) + '</div>';
@@ -5856,7 +5976,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       (a && a.pct ? '<p class="hint mesa-p' + (a.edge ? ' warn' : '') + '" id="cac-mesa-p"><span class="mesa-v">' + esc(cacMesaPctText()) + '</span></p>' : '') +
       '<p class="hint' + (!a || a.verdict === 'near' ? ' warn' : '') + '" id="cac-mesa-t">' + esc(cacMesaShort()) + '</p>';
     /* S65 (decisió 243): al mòbil el detall del percentil és a «Més informació» de Modificadors (modsMoreHTML); a PC continua aquí. */
-    return h + (isPC() ? '<details class="legend" id="cac-mesa-info"><summary>Sobre el percentil MESA</summary><ul>' + cacMesaInfoLis(a) + '</ul></details>' : '') + '</div>';
+    return h + '</div>'; /* S71 (R-7): a PC el detall també és a «Més informació» */
   }
   function cacMesaInfoLis(a) {
     return (a ? '<li>Llindar P75 ' + (a.exact ? '' : '≈ ') + cacFmt(a.cut) + ' UA per a ' + MS.personLabel(S.sex, S.cacRace || 'white') + ' de ' + S.age + ' anys' + (a.exact ? ' (valor de l’AHA 2010)' : ', estimat entre els ' + mesaAge(a.ages[0]) + ' i els ' + mesaAge(a.ages[1]) + ' anys') + '.</li>' : '') +
@@ -5868,7 +5988,8 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
   }
   function refreshCacMesa() {
     var el = $('cac-mesa'); if (el) el.innerHTML = cacMesaHTML();
-    var mm = $('mods-more'); if (mm) { var o = null; try { o = M.assess(allParams()); } catch (e) { o = null; } mm.innerHTML = modsMoreHTML(o); }
+    var mm = $('mods-more'), rm = $('res-mods-rows');
+    if (mm || rm) { var o = null; try { o = M.assess(allParams()); } catch (e) { o = null; } if (mm) mm.innerHTML = modsMoreHTML(o); if (rm) rm.innerHTML = modsMoreRows(o); }
   }
   function cacMesaLine() {
     var a = cacMesaVerdict(); if (!a || S.cac == null) return '';
@@ -5876,12 +5997,11 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     return 'Percentil MESA (orientatiu; McClelland 2006, Taula 2, i AHA 2010, Taula 4-1): ' + (pt ? pt + ' ' : '') + cacMesaText();
   }
   function cacSecHTML(noHead) {
-    return '<div class="sec" id="cac-sec"><div class="h2row h3row">' + (noHead ? '<span class="lab">Regla de la SEA 2026</span>' : '<h3>Calci coronari (opcional)</h3>') + leadInfo('Regla de la SEA 2026 per al calci coronari', esc(isPC() ? CAC_SEA_INFO : CAC_SEA_SHORT)) + '</div>' +
+    return '<div class="sec" id="cac-sec"><div class="h2row h3row">' + (noHead ? '<span class="lab">Regla de la SEA 2026</span>' : '<h3>Calci coronari (opcional)</h3>') + leadInfo('Regla de la SEA 2026 per al calci coronari', esc(CAC_SEA_SHORT)) + '</div>' +
       cacVarsHTML() +
       '<div class="fld flush"><label for="cac-in">Puntuació d’Agatston (UA)</label><div class="ctl"><div class="num cacnum"><input id="cac-in" type="text" inputmode="decimal" autocomplete="off" aria-describedby="cac-hint" data-cac="v" value="' + (S.cac == null ? '' : cacFmt(S.cac)) + '"><span class="u">UA</span></div></div>' +
       '<p class="hint" id="cac-hint">' + esc(cacHintText()) + '</p></div>' +
-      '<div id="cac-mesa">' + cacMesaHTML() + '</div>' +
-      (isPC() ? '<details class="legend" id="cac-info"><summary>Altres guies i reserves</summary><ul>' + cacOthersLis() + '</ul></details>' : '') + '</div>';
+      '<div id="cac-mesa">' + cacMesaHTML() + '</div></div>';
   }
   /* Guies que no s'apliquen al CAC i reserves (PC: «Altres guies i reserves»; mòbil: fila de «Més informació» de Modificadors) */
   function cacOthersLis() {
@@ -5936,10 +6056,15 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     if (dc > 0) tags.push('<span class="dtag cat' + Math.min(dc, 2) + '">▲ +' + dc + (dc === 1 ? ' categoria' : ' categories') + '</span>');
     else if (dc < 0) tags.push('<span class="dtag down">▼ ' + dc + (dc === -1 ? ' categoria' : ' categories') + '</span>');
     if (Math.abs(dp) >= 0.05) tags.push('<span class="dtag pct">' + (dp > 0 ? '+' : '−') + fmt(Math.abs(dp), 1) + ' punts de %</span>');
-    if (!tags.length) tags.push('<span class="dtag none">Sense canvi</span>');
-    var h = '<div class="eff" id="eff-box"><div><span class="lab">' + esc(out.model.model) + ' pur</span><div class="effv"><b class="effp">' + fmt(out.pure.riskPct, 1) + ' %</b>' + chip(pureIdx) + '</div></div>' +
-      '<span class="arr" aria-hidden="true">→</span><div><span class="lab">Amb ajustos' + (S.override != null ? ' (editat)' : '') + '</span><div class="effv"><b class="effp">' + fmt(out.adjusted.riskPct, 1) + ' %</b>' + chip(finalIdx) + '</div></div></div>' +
-      '<div class="dtags">' + tags.join('') + '</div>';
+    /* S73 (C2): si els ajustos no canvien ni la categoria ni el % i la categoria no s'ha editat a mà, una sola línia «pur · sense canvi amb ajustos» */
+    var one = !tags.length && S.override == null, h;
+    if (one) h = '<div class="eff one" id="eff-box"><div><span class="lab">' + esc(out.model.model) + ' pur · sense canvi amb ajustos</span><div class="effv"><b class="effp">' + fmt(out.pure.riskPct, 1) + ' %</b>' + chip(pureIdx) + '</div></div></div>';
+    else {
+      if (!tags.length) tags.push('<span class="dtag none">Sense canvi</span>');
+      h = '<div class="eff" id="eff-box"><div><span class="lab">' + esc(out.model.model) + ' pur</span><div class="effv"><b class="effp">' + fmt(out.pure.riskPct, 1) + ' %</b>' + chip(pureIdx) + '</div></div>' +
+        '<span class="arr" aria-hidden="true">→</span><div><span class="lab">Amb ajustos' + (S.override != null ? ' (editat)' : '') + '</span><div class="effv"><b class="effp">' + fmt(out.adjusted.riskPct, 1) + ' %</b>' + chip(finalIdx) + '</div></div></div>' +
+        '<div class="dtags">' + tags.join('') + '</div>';
+    }
     if (withTrace) {
       var tr = traceItems(out);
       h += tr.length ? '<ul class="trace">' + tr.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '';
@@ -5970,11 +6095,12 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     return modGroup('lpa', 'Lp(a)', body, lpaSum(out));
   }
   /* S65 (decisions 242–243): tot el que és de consulta de Modificadors (regla i altres guies del CAC, percentil MESA, criteri de la Lp(a)) és a un sol «Més informació» al final; a la vista, cap cita. */
-  function modsMoreHTML(out) {
+  function modsMoreHTML(out) { return moreHTML('mods', modsMoreRows(out)); }
+  function modsMoreRows(out) {
     var rows = maccRowS('drug-mods-cac', 'Calci coronari: regla i altres guies', '<ul class="tightl"><li>' + esc(CAC_SEA_MORE) + '</li>' + cacOthersLis() + '</ul>');
     if (cacMesaOK()) rows += maccRowS('drug-mods-mesa', 'Percentil MESA: càlcul i límits', '<ul class="tightl">' + cacMesaInfoLis(cacMesaVerdict()) + '</ul>');
     if (out && lpaCard() && out.lpa) rows += maccRowS('drug-mods-lpa', 'Lp(a): criteri i font', '<p>Dues vies: SEA 2026, Taula 8 (factor multiplicatiu; UK Biobank, escales «a tota la vida»: extrapolació) i XULA §1.4 (+1 punt si la Lp(a) supera ' + esc(lpaTxt(50)) + '). S’aplica només la que dona més risc.' + (lpaN() ? ' Conversió de la SEA (Taula 8): 1 mg/dL = 2 nmol/L; no és exacta.' : '') + '</p>');
-    return moreHTML('mods', rows);
+    return rows;
   }
   function step3HTML() {
     var out;
@@ -6045,9 +6171,9 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       return '<div class="lv' + i + (i === on ? ' on' : '') + '"><b>' + glyph(i) + LABELS[i] + '</b><span class="rg">' + rangeText(th, i) + '</span></div>';
     }).join('') + '</div>';
   }
-  function legendHTML(age, flat) { /* flat: true = bloc pla (PC); 'acc' = fila d'acordió dins de «Més informació» (S58) */
+  function legendHTML(age) { /* S58: fila d'acordió dins de «Més informació»; S71: també a PC (l'única forma que queda) */
     var rows = [['Menys de 50 anys', [2.5, 7.5], age < 50], ['50–69 anys', [5, 10], age >= 50 && age < 70], ['70 anys o més', [7.5, 15], age >= 70]];
-    var acc = flat === 'acc', t = (acc ? '<details class="macc" id="leg-box"' + (S.legOpen ? ' open' : '') + '><summary>Llindars per franja d’edat</summary><div class="maccb">' : flat ? '<div class="legend flat" id="leg-box"><h3 class="legh">Llindars per franja d’edat</h3>' : '<details class="legend" id="leg-box"' + (S.legOpen ? ' open' : '') + '><summary>Llindars per franja d’edat</summary>') + (isPC() ? '' : '<p class="hint tight0">El percentatge és el risc d’un esdeveniment cardiovascular, mortal o no mortal, en 10 anys.</p>') +
+    var acc = true, t = '<details class="macc" id="leg-box"' + (S.legOpen ? ' open' : '') + '><summary>Llindars per franja d’edat</summary><div class="maccb">' + '<p class="hint tight0">El percentatge és el risc d’un esdeveniment cardiovascular, mortal o no mortal, en 10 anys.</p>' +
       '<div class="fld flush thrsel"><span class="lab" id="lab-thr">Llindars de categoria</span>' + seg('thr', [['XULA_2022', 'Per edat'], ['ESC_EAS_2025', 'Plans (ESC/EAS 2025)']], S.thresholdSet, 'sm') + '<p class="hint">Per defecte: llindars per edat de la XULA, l’ESC 2021 i la SEA 2026.</p></div>';
     if (S.thresholdSet === 'ESC_EAS_2025') t += '<table class="th"><thead><tr><th>Edat</th><th>Baix/moderat</th><th>Alt</th><th>Molt alt</th></tr></thead><tbody><tr class="on"><th>Totes</th><td>&lt;10 %</td><td>10 a &lt;20 %</td><td>≥20 %</td></tr></tbody></table>' + (acc ? '<p class="hint">Llindars plans: baix &lt;2 %, moderat 2 a &lt;10 %; aquí es mostren junts.</p>' : '<p class="hint">ESC/EAS 2025, Taula 3: llindars plans (baix &lt;2 %, moderat 2 a &lt;10 %). Aquí baix i moderat es mostren junts.</p>');
     else {
@@ -6056,10 +6182,10 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       /* S65 (regla 4): a «Més informació» les fonts dels llindars són a «Fonts i criteris» (una sola llista) */
       t += '</tbody></table>' + (acc ? '' : '<p class="hint">XULA 2022 (Taula 1), ESC 2021 de prevenció (Figura 6) i Estàndards SEA 2026 (Taula 6).</p>');
     }
-    return t + (acc ? '</div></details>' : flat ? '</div>' : '</details>');
+    return t + '</div></details>';
   }
   function goalSection(idx, withOverride, calc, apMod) {
-    var ldl = S.ldl, g = M.goalFor(idx, ldl, { moderateByClinical: !!apMod }), nocat = !!calc && !isPC(), h = '<div class="sec goalsec' + (nocat ? ' nocat' : '') + '"><h3>' + (nocat ? 'Objectiu de LDL' : 'Categoria final i objectiu de LDL') + '</h3>';
+    var ldl = S.ldl, g = M.goalFor(idx, ldl, { moderateByClinical: !!apMod }), nocat = !!calc, h = '<div class="sec goalsec' + (nocat ? ' nocat' : '') + '"><h3>' + (nocat ? 'Objectiu de LDL' : 'Categoria final i objectiu de LDL') + '</h3>';
     if (nocat) { /* S58: tres rajoles com a Teràpia (LDL amb la reducció a sota, c-no-HDL i apoB) */
       var gv0 = (idx === 0 && apMod) ? 100 : idx === 0 ? 115 : g.ldlGoal, g2 = {}; Object.keys(g).forEach(function (k) { g2[k] = g[k]; }); g2.ldlGoal = gv0;
       return h + goalbarHTML({ g: g2 }, true) + (ldl == null ? '<p class="hint">Introdueix el LDL actual a Dades per calcular el % de reducció.</p>' : '') + '</div>';
@@ -6081,7 +6207,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       h += '<div><dt>' + (nocat ? 'Reducció necessària' : 'Reducció de LDL necessària') + '</dt><dd>' + red + '</dd></div>';
     }
     h += '</dl>' + (nocat ? '' : goalSupportHTML(idx));
-    /* S39 (decisió 111): el Resultat és només consultiu: ni l'edició de la categoria final (ara a Teràpia, ovrBoxHTML) ni el camp de LDL (és a Dades). */
+    /* S39 (decisió 111): el Resultat és només consultiu: ni l'edició de la categoria final (és a Teràpia, velocímetre tocable) ni el camp de LDL (és a Dades). */
     if (ldl == null) h += '<p class="hint">Introdueix el LDL actual a Dades per calcular el % de reducció.</p>';
     return h + '</div>';
   }
@@ -6145,24 +6271,9 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
   /* Bloc que depèn dels modificadors (ajust, categoria final, objectiu, llindars): es recalcula en directe quan es marca o es desmarca un modificador. */
   function resAdjHTML(out) {
     var finalIdx = S.override != null ? S.override : M.LEVELS.indexOf(out.final.level), h = '';
-    if (!isPC()) { lastSummary = summaryShort(out, finalIdx); return effHTML(out, true) + originResHTML(out) + goalSection(finalIdx, true, true, apModerate(out, finalIdx)); }
-    var m = out.adjusted.modifiers, hasMod = m.n18 || m.nAI || m.diseases.length || (out.lpa && out.lpa.chosen === 'sea'), eth = out.ethnic, hasEth = !!(eth && eth.applied), cc = out.cac, hasCac = !!cc;
-    h += goalSection(finalIdx, true, true, apModerate(out, finalIdx));
-    var showAdj = isPC() || hasMod || hasEth || hasCac; /* S39: al mòbil no hi ha secció «Ajust XULA» si no hi ha res a ajustar (la targeta Modificadors ja diu «cap marcat») */
-    if (showAdj) h += '<div class="sec"><h3>' + (hasCac && !hasMod && !hasEth ? 'Ajust per calci coronari (CAC)' : (hasEth ? 'Ajust per ètnia i XULA' : 'Ajust XULA') + (hasCac ? ' i CAC' : '')) + '</h3>';
-    if ((hasMod && m.trace.length) || hasEth) {
-      var ai2 = m.level, tr = [];
-      if (hasEth) tr.push('Grup ètnic «' + eth.label + '»: ' + out.model.model + ' pur ' + fmt(eth.pctBefore, 1) + ' % × ' + String(eth.m).replace('.', ',') + ' = ' + fmt(eth.pctAfter, 1) + ' % (ESC 2021 §3.3.2, p. e31; substitueix el modulador «ètnia» de la XULA)' + (eth.levelAfter !== eth.levelBefore ? '; la categoria passa de «' + LABELS[eth.levelBefore] + '» a «' + LABELS[eth.levelAfter] + '»' : ''));
-      tr = tr.concat(m.trace);
-      h += '<dl class="kv"><div><dt>' + out.model.model + ' amb ajust (suggeriment)</dt><dd><span class="big">' + fmt(out.adjusted.riskPct, 1) + ' %</span> ' + chip(ai2) + '</dd></div></dl><ul class="trace">' + tr.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-        (isPC() ? '<p class="hint">' + (hasEth ? 'El multiplicador ètnic és de l’ESC 2021 (IIa B) amb dades del Regne Unit, sense validar a Espanya. ' : '') + 'L’ESC 2021 només tracta els altres modificadors de manera qualitativa. L’ajust és un suggeriment i no substitueix el SCORE2 pur.</p>' : '');
-    } else if (showAdj && !hasCac) h += '<p class="hint flush">' + (hasMod ? 'Els factors marcats no canvien ni el percentatge ni la categoria.' : 'Cap modificador ni grup ètnic aplicat: la categoria final és la del ' + out.model.model + ' pur.') + '</p>';
-
-    if (hasCac) h += '<dl class="kv" id="cac-res"><div><dt>Calci coronari (SEA 2026)</dt><dd>' + chip(cc.levelBefore) + '<span class="hint">&nbsp;→&nbsp;</span>' + chip(cc.levelAfter) + '</dd></div></dl><ul class="trace"><li>' + esc(cacText(cc)) + '</li></ul>' + (isPC() ? '<p class="hint">' + esc(CAC_OTHERS) + ' El percentatge no canvia.</p>' : '');
-    if (showAdj) h += '</div>';
-    h += originResHTML(out);
-    lastSummary = summaryText(out, finalIdx);
-    return h;
+    /* S71 (bloc 2 de la paritat, R-4/R-5): a PC el mateix bloc que al mòbil («pur → amb ajustos», origen i rajola de l'objectiu); el resum copiable de PC continua sent el llarg. */
+    lastSummary = isPC() ? summaryText(out, finalIdx) : summaryShort(out, finalIdx);
+    return effHTML(out, true) + originResHTML(out) + goalSection(finalIdx, true, true, apModerate(out, finalIdx));
   }
   function refreshResAdj() {
     var el = $('res-adj'), out;
@@ -6178,7 +6289,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     renderStrip(true); renderNav();
     announceResult();
   }
-  /* Sessió 45 (decisió 151): a Resultat, les variables que puntuen al model (només mòbil; a PC ja són a l'esquerra). */
+  /* Sessió 45 (decisió 151): a Resultat, les variables que puntuen al model (només mòbil; a PC ja són a l'esquerra; S71 les va dur a PC i S72, D-4, les en torna a treure). */
   function pvarsHTML(out) {
     var info = modelInfo(), tcU = spec('tc').unit, hdU = spec('hdl').unit, li = [];
     li.push((S.sex === 'M' ? 'Home' : 'Dona') + ' ' + S.age + ' anys');
@@ -6201,6 +6312,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     if (out.status === 'fora_de_rang') {
       h += '<p class="who">' + who + '.</p>' + note('bad', '<p><b>SCORE2 no és aplicable.</b> ' + esc(out.message) + '</p>');
       var fi = out.final ? M.LEVELS.indexOf(out.final.level) : -1;
+      if (pc && fi >= 0) { lastSummary = summaryText(out, fi); return h + aprioriPcHTML(out, fi, warnings); } /* S71 (bloc 5): a PC, la forma del resultat calculat */
       if (fi >= 0) {
         h += note('warn', '<p><b>Categoria a priori</b></p><ul>' + out.exclusions.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>');
         out.exclusions.notes.forEach(function (n) { h += note(noteKind(n), '<p>' + (noteKind(n) ? '<b>Font de l’ajust.</b> ' : '') + esc(n) + '</p>'); });
@@ -6214,15 +6326,16 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       h += '<p class="who">' + who + '. No s’ha calculat SCORE2.</p>' + note('warn', '<p><b>Categoria a priori</b></p><ul>' + out.exclusions.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul><p>Els modificadors no s’apliquen a una categoria a priori.</p>');
       out.exclusions.notes.forEach(function (n) { h += note(noteKind(n), '<p>' + (noteKind(n) ? '<b>Font de l’ajust.</b> ' : '') + esc(n) + '</p>'); });
       lastSummary = summaryText(out, ai);
+      if (pc) return pcHeadHTML() + '<p class="who">' + who + '. No s’ha calculat SCORE2.</p>' + aprioriPcHTML(out, ai, warnings); /* S71 (bloc 5) */
       return h + warnings + goalSection(ai, false, false, apModerate(out, ai)) + dlcnHintHTML() + footerHTML();
     }
     var pureIdx = M.LEVELS.indexOf(out.pure.level), finalIdx = S.override != null ? S.override : M.LEVELS.indexOf(out.final.level);
-    if (pc) h += '<p class="who">' + who + '. ' + out.model.model + ', ' + esc(info.label) + ' (' + REG_LABEL[info.region] + '' + ').</p>';
-    else h += pvarsHTML(out);
+    if (!pc) h += pvarsHTML(out); /* S72 (bloc 5, D-4): a PC les dades ja són a les columnes del costat; els xips només al mòbil */
     if (pc) {
       /* F5 (sessió 38): a PC el que es decideix (percentatge, categoria final i objectiu de LDL) va a dalt, sense desplaçar. L'ordre del DOM és l'ordre visual. */
-      h += '<div class="rs-hero"><div class="rs-g">' + gaugeHTML(out.pure.riskPct, th, pureIdx) + '<p class="gcap">risc d’un esdeveniment cardiovascular, mortal o no mortal, en 10 anys</p></div>' +
-        '<div class="rs-k"><div class="pure-line"><span class="chip lv' + pureIdx + '">' + glyph(pureIdx) + esc(out.model.model) + ' pur: ' + LABELS[pureIdx] + '</span></div>' + bandsHTML(th, pureIdx) + legendHTML(S.age) + '</div></div>';
+      /* S71 (R-4/R-6): sense el xip «pur» (és a la targeta «pur → amb ajustos») ni els llindars solts (són a «Més informació») */
+      h += '<div class="rs-hero"><div class="rs-g">' + gaugeHTML(out.pure.riskPct, th, pureIdx) + '</div>' +
+        '<div class="rs-k">' + bandsHTML(th, pureIdx) + '</div></div>';
     } else {
       /* S39 (decisió 112): al mòbil el heroi és compacte (velocímetre petit + franges en columna) perquè l'important càpiga en una pantalla. */
       h += '<div class="rs-hero"><div class="rs-g">' + gaugeHTML(out.pure.riskPct, th, pureIdx) + '</div>' +
@@ -6233,25 +6346,46 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     if (pc) {
       h += dlcnHintHTML() + warnings;
       out.warnings.forEach(function (w) { h += note('warn', '<p>' + esc(w) + '</p>'); });
-      h += riskFlagsNote(out.flags);
       h += '<div id="eth-wrap">' + ethCardHTML() + '</div>' + modsCardHTML();
-      return h + footerHTML();
+      return h + resMoreHTML(out, finalIdx) + footerHTML(true);
     }
     /* Mòbil: just sota l'objectiu, els ajustos de la XULA (Modificadors i Grup ètnic); després els avisos i, plegat al final, tot el que és més teòric. */
     /* Sessió 45 (decisió 151): els modificadors i el grup ètnic són al pas anterior; aquí només el que es decideix i, plegat, el que és de consulta. */
     h += dlcnHintHTML() + warnings; /* S47: l'avís del DLCN és de seguretat: va el primer, sempre a la vista */
     out.warnings.forEach(function (w) { h += note('warn', '<p>' + esc(w) + '</p>'); });
     /* S58: un sol desplegable «Més informació» amb quatre files clares (Discrepàncies, Guies, Llindars, Fonts); a sota, «Copia el resum». */
-    var nfl = out.flags.length, nfd = out.flags.filter(function (f) { return f.indexOf('DISCREPÀNCIA') === 0; }).length;
-    h += '<details class="country mg" id="mg-more"' + (S.mg.more ? ' open' : '') + '><summary><span>Més informació' + (nfd ? ' <span class="mflag">' + ICON_WARN + 'discrepància entre guies</span>' : '') + '</span><span class="chev">Obre</span></summary><div class="body">' + riskFlagsNote(out.flags, true) + '<div id="gsup-wrap">' + goalSupportHTML(finalIdx, true) + '</div>' + legendHTML(S.age, 'acc') + SOURCES.replace('</ul></details>', '<li>Calci coronari, Lp(a) i origen/ètnia: fonts i criteris a «Més informació» de Modificadors.</li></ul></details>').replace('class="legend srcs"', 'class="macc srcs"').replace('<ul>', '<div class="maccb"><ul>').replace('</ul></details>', '</ul></div></details>') + '</div></details>' + footerLiteHTML();
-    return h;
+    return h + resMoreHTML(out, finalIdx) + footerLiteHTML();
+  }
+  /* S71 (bloc 5 de la paritat): Resultat de PC amb categoria a priori, com el calculat: xip de la categoria (els motius ja són a la columna esquerra, sota les situacions),
+   * rajola de l'objectiu i un sol «Més informació» (notes de la font, guies que avalen l'objectiu i fonts). Els avisos de l'ESC 2026 es continuen veient. */
+  function aprioriPcHTML(out, idx, warnings) {
+    var notes = out.exclusions && out.exclusions.notes ? out.exclusions.notes : [], vis = notes.filter(function (n) { return noteKind(n); }), more = notes.filter(function (n) { return !noteKind(n); });
+    var why = out.exclusions && out.exclusions.reasons ? out.exclusions.reasons : [];
+    var h = '<div class="apri-line"><span class="lab">Categoria a priori</span>' + chip(idx) + '</div>' +
+      (why.length ? '<ul class="apri-why">' + why.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '') + /* S72 (bloc 5): els motius, abans a la nota groga de la columna Pacient */
+      '<p class="hint tight0">Els modificadors no s’apliquen a una categoria a priori.</p>';
+    vis.forEach(function (n) { h += note('warn', '<p><b>Font de l’ajust.</b> ' + esc(n) + '</p>'); });
+    h += goalSection(idx, false, true, apModerate(out, idx)) + dlcnHintHTML() + warnings;
+    var nfd = more.filter(function (n) { return /^Discrepància/i.test(n); }).length;
+    var rows = (more.length ? maccRowS('drug-apri-notes', ICON_WARN + '<span>' + (nfd ? 'Discrepància entre guies' + (more.length > nfd ? ' · notes de la font' : '') : (more.length > 1 ? 'Notes de la font' : 'Nota de la font')) + '</span>', more.map(function (n) { return '<p>' + esc(n) + '</p>'; }).join('')) : '') +
+      '<div id="gsup-wrap">' + goalSupportHTML(idx, true) + '</div>' +
+      SOURCES.replace('class="legend srcs"', 'class="macc srcs"').replace('<ul>', '<div class="maccb"><ul>').replace('</ul></details>', '</ul></div></details>');
+    return h + '<details class="country mg" id="mg-more"' + (S.mg.more ? ' open' : '') + '><summary><span>Més informació' + (nfd ? ' <span class="mflag">' + ICON_WARN + 'discrepància entre guies</span>' : '') + '</span><span class="chev">Obre</span></summary><div class="body">' + rows + '</div></details>' + footerHTML(true);
+  }
+  /* S58: un sol desplegable «Més informació» amb les files Discrepàncies, Guies, Llindars i Fonts. S71 (R-6/R-7): el mateix a PC, on, com que no hi ha pas de Modificadors, també hi van el calci coronari, el percentil MESA i la Lp(a). */
+  function resMoreHTML(out, finalIdx) {
+    var nfd = out.flags.filter(function (f) { return f.indexOf('DISCREPÀNCIA') === 0; }).length, pc = isPC();
+    var src = SOURCES.replace('</ul></details>', (pc ? '' : '<li>Calci coronari, Lp(a) i origen/ètnia: fonts i criteris a «Més informació» de Modificadors.</li>') + '</ul></details>').replace('class="legend srcs"', 'class="macc srcs"').replace('<ul>', '<div class="maccb"><ul>').replace('</ul></details>', '</ul></div></details>');
+    return '<details class="country mg" id="mg-more"' + (S.mg.more ? ' open' : '') + '><summary><span>Més informació' + (nfd ? ' <span class="mflag">' + ICON_WARN + 'discrepància entre guies</span>' : '') + '</span><span class="chev">Obre</span></summary><div class="body">' + riskFlagsNote(out.flags, true) + '<div id="gsup-wrap">' + goalSupportHTML(finalIdx, true) + '</div>' + legendHTML(S.age) +
+      (pc ? '<div id="res-mods-rows">' + modsMoreRows(out) + '</div>' : '') + src + '</div></details>';
   }
   function footerLiteHTML() {
     return '<div class="sec footlite"><p class="fine">Suport a la decisió clínica; no substitueix el criteri facultatiu. Càlcul al dispositiu, sense dades de pacient.</p>' +
+      '<p class="fine">© 2026 Aleix Serralonga Fustier. Tots els drets reservats.</p>' + /* S71 (X-1, decisió 267): també al peu compacte del mòbil */
       '<div class="flrow"><button type="button" class="btn ghost" data-act="copy" id="copy-btn">Copia el resum</button><button type="button" class="link" data-act="reset">Nou pacient</button></div></div>';
   }
-  function footerHTML() {
-    return '<div class="sec"><button type="button" class="btn ghost" data-act="copy" id="copy-btn">Copia el resum</button>' + SOURCES +
+  function footerHTML(noSrc) { /* noSrc (S71): les fonts ja són a «Més informació» */
+    return '<div class="sec ftr"><button type="button" class="btn ghost" data-act="copy" id="copy-btn">Copia el resum</button>' + (noSrc ? '' : SOURCES) +
       '<p class="fine">Suport a la decisió clínica; no substitueix el criteri facultatiu. Càlcul al dispositiu, sense dades de pacient.</p>' +
       '<p class="fine">© 2026 Aleix Serralonga Fustier. Tots els drets reservats.</p>' +
       '<button type="button" class="link" data-act="reset">Nou pacient</button></div>';
@@ -6417,12 +6551,6 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       ex.notes.map(function (n) { return '<p>' + esc(n) + '</p>'; }).join(''));
   }
 
-  /* S39 (decisió 111): «Editar la categoria final» viu a Teràpia (on es decideix), no a Resultat. Només amb SCORE2 calculat i no a l'entrada directa. */
-  function ovrBoxHTML(ctx) {
-    if (ctx.direct || !ctx.out || ctx.out.status !== 'calculat') return '';
-    return '<details class="legend ovr" id="ovr-box"' + (S.ovrOpen ? ' open' : '') + '><summary id="lab-override">Editar la categoria final' + (S.override != null ? ' (editada)' : '') + '</summary><div class="override"><div class="seg sm" role="radiogroup" aria-labelledby="lab-override">' +
-      [0, 1, 2].map(function (i) { return '<label><input type="radio" name="override" value="' + i + '" data-s="override"' + (i === ctx.idx ? ' checked' : '') + '><span>' + LABELS[i] + '</span></label>'; }).join('') + '</div></div></details>';
-  }
   /* Rajoles d'objectius (F2, decisió 49): LDL, c-no-HDL i apoB junts i només a Teràpia. La reducció necessària es mostra una sola vegada, a la capçalera de les pautes. */
   function goalbarHTML(ctx, res) {
     /* S47 (feedback d'Aleix): sense la fila «Reducció mínima …»; la reducció és a la rajola del LDL (una dada = un lloc).
@@ -6436,7 +6564,19 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
         h += '<div class="gt"><span class="gl">' + x[0] + '</span><b>&lt;' + fmt(m.goal, 0) + '<i> mg/dL</i></b>' + st + '</div>';
       });
     }
-    return h + '</div>' + (res || !isPC() ? '' : ovrBoxHTML(ctx));
+    return h + '</div>' + ldlBarHTML(ctx.g.ldlGoal); /* S71 (T-5): la categoria final es canvia tocant el velocímetre, també a PC */
+  }
+  /* S73 (C3): barra «LDL actual → objectiu» (escala 0 → LDL actual, marca a l'objectiu). Només si LDL > objectiu; sempre en mg/dL.
+   * L'objectiu és el de la rajola (arrodonit a mg/dL, com es mostra). Sense estils en línia: posicions amb atributs SVG. */
+  function ldlBarHTML(goalMg) {
+    var ldl = S.ldl, goal = goalMg != null ? Math.round(goalMg) : NaN;
+    if (!(ldl > 0) || !(goal > 0) || !(ldl > goal)) return '';
+    var g = Math.min(100, goal / ldl * 100), x = g.toFixed(1), w = (100 - g).toFixed(1), L = String(Math.round(ldl));
+    return '<div class="ldlbar" role="img" aria-label="LDL actual ' + L + ' mg/dL; objectiu inferior a ' + goal + ' mg/dL">' +
+      '<div class="lb-t"><span>LDL actual <b>' + L + '</b> mg/dL</span><span>objectiu <b>&lt;' + goal + '</b></span></div>' +
+      '<div class="lb-track" aria-hidden="true"><div class="lb-fill"><svg viewBox="0 0 100 1" preserveAspectRatio="none" focusable="false"><rect x="' + x + '" y="0" width="' + w + '" height="1"/></svg></div>' +
+      '<svg class="lb-goal" viewBox="0 0 100 1" preserveAspectRatio="none" focusable="false"><line x1="' + x + '" y1="0" x2="' + x + '" y2="1"/></svg></div>' +
+      '<div class="lb-cap" aria-hidden="true"><span>0</span><span>' + L + ' mg/dL</span></div></div>';
   }
 
   /* Targeta 1: tractament actual */
@@ -6475,7 +6615,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     /* S47 (feedback d'Aleix): fàrmacs un sota l'altre, en ordre; la intolerància (amb el nom complet) just sota l'estatina. */
     var T = S.tx;
     return '<div class="tx-cols"><div class="tx-st"><div class="fld" id="sd-box">' + statinCtlHTML() + '</div>' +
-      (withIntol && isPC() ? '<div class="pills pi-int" role="group" aria-label="Intolerància a estatines">' + pill('t-int', 'data-txc="intolerant"', 'Intolerància a estatines', T.intolerant) + '</div>' : '') + '</div>' +
+      '</div>' +
       '<div class="tx-ot"><div class="pills" role="group" aria-label="Altres fàrmacs que pren">' + pill('t-ez', 'data-txc="ez"', 'Ezetimiba', T.ez) + pill('t-ba', 'data-txc="ba"', 'Àc. bempedoic', T.ba, 'Àcid bempedoic') +
       pill('t-pcsk9', 'data-txc="pcsk9on"', 'iPCSK9', T.pcsk9 !== 'none') + '</div>' +
       '<div class="fld pcsk9-sub" id="pcsk9-sub"' + (T.pcsk9 === 'none' ? ' hidden' : '') + '>' + pcsk9SubHTML() + '</div></div></div>';
@@ -6509,7 +6649,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     /* S59: la intolerància a estatines és una situació clínica (no un tractament ni un motiu de finançament de l'iPCSK9): a mòbil és a Situació clínica. */
     h += '<div class="fld sit"><span class="lab" id="lab-sit">Situació clínica' + (isPC() ? ' <span class="opt">(finançament iPCSK9)</span>' : ' <span class="opt">(finançament iPCSK9)</span>') + '</span>' +
       '<div class="pills" role="group" aria-labelledby="lab-sit">' + pill('t-mcv', 'data-txc="mcv"', 'Malaltia CV', mcvEff(), 'Malaltia cardiovascular establerta') + pill('t-hfhe', 'data-txc="hfhe"', 'HFHe', hfheEff()) + sitCkdHTML() + '</div>' +
-      (isPC() ? '' : '<div class="pills pi-int" role="group" aria-label="Intolerància a estatines">' + pill('t-int', 'data-txc="intolerant"', 'Intolerància a estatines', S.tx.intolerant) + '</div>') +
+      '<div class="pills pi-int" role="group" aria-label="Intolerància a estatines">' + pill('t-int', 'data-txc="intolerant"', 'Intolerància a estatines', S.tx.intolerant) + '</div>' +
       (S.view === 'tx' ? dirCkdSubHTML() : '') + '</div>';
     h += '</div><div id="cur-fg">' + curFgHTML() + '</div></section>';
     return h;
@@ -6536,7 +6676,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     return '<p class="hint flush srcn">Categoria a priori, segons la pestanya Risc.</p>'; /* S47: la nota «segons el risc calculat» era soroll */
   }
   function step5HTML() {
-    var direct = S.view === 'tx', ctx = goalCtx(), h = '<h2>Teràpia</h2>', pc = isPC();
+    var direct = S.view === 'tx', ctx = goalCtx(), pc = isPC(), h = pc ? '<h2 class="vh">Teràpia</h2>' : '<h2>Teràpia</h2>'; /* S72 (T-1): a PC el títol és només per al lector (la barra lateral ja marca la pestanya) */
     if (!ctx && !direct) return h + note('bad', '<p><b>No hi ha categoria de risc.</b> Per sota dels 40 anys SCORE2 no és aplicable i no hi ha objectiu de LDL definit. Torna al resultat.</p>');
     var dcard = direct ? directCardHTML() : '';
     /* S45 (decisió 157): al mòbil, Teràpia té tres sub-pestanyes només de tractament (Objectiu · Tractament · Opcions; a la capçalera); els modificadors són al pas 3 del Risc. A PC els tres blocs es veuen alhora. */
@@ -6549,9 +6689,9 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     }
     var live = live5HTML(), sec = secCardHTML();
     /* S48 (feedback d'Aleix): al mòbil l'avís DLCN només és a Tractament (a dalt, compacte), no a Objectiu ni a Opcions (substitueix la decisió 172); a PC continua dins de .tx-top. */
-    h += '<div class="tx-top txp" id="txp-goal" data-txp="goal"' + hid('goal') + '>' + dcard + (pc ? '' : txHeroHTML(ctx) + txSourceNote(ctx)) + '<div class="goalwrap">' + rrTileHTML() + '<div id="goal5">' + goalbarHTML(ctx) + '</div></div>' + (pc ? '<div id="dlhint5">' + dlcnHintHTML() + '</div>' : '') + (pc ? '' : sec) + '</div>' +
-      '<div class="tx-2"><div class="tx-l txp" id="txp-cur" data-txp="cur"' + hid('cur') + '>' + (pc ? sec : '<div id="dlhint5" class="dlh-m">' + dlcnHintHTML() + '</div>') + curCardHTML() + '</div>' +
-      '<div class="tx-r txp" id="txp-opt" data-txp="opt"' + hid('opt') + '><div id="live5">' + live + '</div>' + '</div></div>';
+    h += '<div class="tx-top txp" id="txp-goal" data-txp="goal"' + hid('goal') + '>' + dcard + txHeroHTML(ctx) + txSourceNote(ctx) + '<div class="goalwrap">' + (pc ? '' : rrTileHTML()) + '<div id="goal5">' + goalbarHTML(ctx) + '</div></div>' + (pc ? '<div id="dlhint5">' + dlcnHintHTML() + '</div>' : '') + (pc ? '' : sec) + '</div>' +
+      '<div class="tx-2"><div class="tx-l txp" id="txp-cur" data-txp="cur"' + hid('cur') + '>' + (pc ? rrTileHTML() : '<div id="dlhint5" class="dlh-m">' + dlcnHintHTML() + '</div>') + curCardHTML() + '</div>' + /* S72 (T-3): a PC el risc residual (camps d'entrada) va a la columna esquerra, damunt del tractament actual */
+      '<div class="tx-r txp" id="txp-opt" data-txp="opt"' + hid('opt') + '><div id="live5">' + live + '</div>' + '</div></div>' + (pc ? '<div id="txmore5">' + txMorePCHTML() + '</div>' : '');
     return h;
   }
   var TX_TABS = [['goal', 'Objectiu'], ['cur', 'Tractament'], ['opt', 'Opcions']];
@@ -6569,6 +6709,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     var ctx = goalCtx(), bw = $('base-wrap'); if (bw) bw.hidden = !hasTx();
     var lbn = $('lg-bn'); if (lbn) lbn.hidden = !hasTx();
     var a = $('live5'); if (a) a.innerHTML = live5HTML();
+    var tm = $('txm-opt'); if (tm) tm.innerHTML = optMoreRows(lastPlan5);
     var g = $('goal5'); if (g && ctx) g.innerHTML = goalbarHTML(ctx);
     var c = $('cursum'); if (c) c.innerHTML = cursumInner();
     var ln = $('t-ldl-note'); if (ln) { ln.hidden = !S.lc.calc; ln.textContent = 'calculat (' + ldlCalcName() + '), no real'; }
@@ -6686,9 +6827,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     }), nn = flags.length - nd, lab = [];
     if (nd) lab.push('Discrepància entre guies');
     if (nn) lab.push(nn > 1 ? 'Notes de la font' : 'Nota de la font');
-    if (acc) return '<details class="macc" id="risk-flags-box"' + (S.drugOpen['risk-flags-box'] ? ' open' : '') + '><summary>' + ICON_WARN + '<span>' + esc(lab.join(' · ')) + '</span></summary><div class="maccb">' + items.map(function (x) { return '<p>' + x.replace('<b>Discrepància entre guies.</b> ', '') + '</p>'; }).join('') + '</div></details>';
-    return '<details class="legend flagsd" id="risk-flags-box"><summary>' + ICON_WARN + '<span>' + esc(lab.join(' · ')) + '</span></summary>' +
-      note(nd ? 'warn' : '', items.length === 1 ? '<p>' + items[0] + '</p>' : '<ul class="tightl">' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>') + '</details>';
+    return '<details class="macc" id="risk-flags-box"' + (S.drugOpen['risk-flags-box'] ? ' open' : '') + '><summary>' + ICON_WARN + '<span>' + esc(lab.join(' · ')) + '</span></summary><div class="maccb">' + items.map(function (x) { return '<p>' + x.replace('<b>Discrepància entre guies.</b> ', '') + '</p>'; }).join('') + '</div></details>';
   }
   function tierD(key, label, count, inner, open, hint) {
     return '<details class="tierd" id="tier-' + key + '"' + (open ? ' open' : '') + '><summary><span class="tn">' + esc(label) + (hint ? ' <span class="rr">' + esc(hint) + '</span>' : '') + '</span><span class="tc">' + count + (count === 1 ? ' pauta' : ' pautes') + '</span></summary><ul class="rxl">' + inner + '</ul></details>';
@@ -6710,9 +6849,6 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     return note('', '<p><b>' + esc(f.title) + '.</b> ' + esc(f.lines.join(' ').replace('vegeu la taula de l\'acord, a sota', 'taula de l\'acord a Fàrmacs i evidència')) + assum + '</p>' +
       '<p class="hint">' + esc(f.note.replace(/^Font:[^.]*\.\s*/, '')) + ' Consulta del ' + esc(f.date) + '. Informatiu: no filtra les pautes.</p>');
   }
-  function fundBoxHTML() {
-    return '<details class="legend fundd"><summary>Finançament de l’iPCSK9: detall</summary>' + fundNoteHTML() + '</details>';
-  }
   function isInj(p) { return p.route === 'injectable'; }
   /* S60 (decisions 215–222): blocs per «component de menys prioritat»; l'ordre depèn del finançament de l'iPCSK9 del pacient (ordena, no filtra ni amaga). */
   var BLOCK_LABEL = { ORAL: 'Orals', AB: '+ iPCSK9 anticòs', INC: '+ inclisiran', BEM: 'Amb àcid bempedoic' };
@@ -6723,9 +6859,10 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
   }
   /* S61 (decisions 231–233): vista «Matriu» d'Opcions. El model és pur (D.matrixModel); aquí només es pinta. Taula real (th scope); cada cel·la que arriba és un botó que obre sota la matriu
    * un únic panell amb la mateixa targeta que els blocs (rxHTML). Tres estats, mai només per color: arriba i és mínima (✓), arriba però porta fàrmacs que ja no calen (vora discontínua, ⊕) i no arriba (—). */
-  function mxCells(mm, pc) { return pc ? 'pcCells' : 'cells'; }
-  function mxFind(mm, pc, key) {
-    var f = null, ck = mxCells(mm, pc), g = mm.grid, cols = pc ? g.pcCols : g.cols;
+  /* S71 (decisió 265): la matriu mostra la mateixa columna única «Anticòs» a mòbil i a PC (la dosi és al detall de la cel·la); g.pcCols/pcCells es conserven al model. */
+  function mxCells() { return 'cells'; }
+  function mxFind(mm, key) {
+    var f = null, ck = mxCells(), g = mm.grid, cols = g.cols;
     if (key) g.rows.forEach(function (rw) { cols.forEach(function (c) { var x = rw[ck][c.id]; if (x && x.key === key) f = x; }); });
     return f;
   }
@@ -6745,8 +6882,8 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       '<p class="hint">Reducció teòrica de LDL de la pauta. Toca una cel·la per veure la pauta, el marge i l’LDL esperat.</p>';
   }
   function matrixInnerHTML(r, mm) {
-    var pc = isPC(), g = mm.grid, ck = mxCells(mm, pc), fs = fundCtx().status, open = mxFind(mm, pc, S.mxOpen), h = '';
-    var cols = (pc ? g.pcCols : g.cols).slice();
+    var g = mm.grid, ck = mxCells(), fs = fundCtx().status, open = mxFind(mm, S.mxOpen), h = '';
+    var cols = g.cols.slice();
     var wt = { ORAL: 0, BEM: fs === 'no' ? 1 : 2, PCSK9: fs === 'no' ? 2 : 1 };
     cols.sort(function (a, b) { return (wt[a.group] - wt[b.group]) || 0; });
     var tag = blockTag('AB', fs), hasP = cols.some(function (c) { return c.group === 'PCSK9'; }), grp = [];
@@ -6777,14 +6914,13 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     var h = '', fs = fundCtx().status, ord = blockOrder(fs), by = {}, n = 0, firstOpen = null, pc = isPC();
     by = D.blocksOf(r); n = r.proposals.length;
     var anyInj = r.proposals.concat(r.dominated || [], r.best ? [r.best] : []).some(isInj);
-    if (anyInj && pc) h += '<div class="fundline" id="fund-line">' + fundChip() + fundBoxHTML() + '</div>';
     if (!n) {
       h += '<p class="hint flush"><b>Cap pauta arriba</b> a la reducció necessària amb aquesta escala' + (r.maxPct != null ? ' (màx. teòric ' + fmtN(r.maxPct) + ' %)' : '') + '.</p>';
       if (r.best) h += '<ul class="rxl rxg" id="rx-grid">' + rxHTML(r.best, r, { grey: true, deficit: r.best.deficitPts }) + '</ul><p class="hint">Millor combinació modelada; no és una proposta.</p>';
       return h;
     }
     /* S61 (decisions 231–233): vista «Matriu»; mateixes pautes i estrelles que els blocs (D.blocksOf), sense l'enllaç «Veure pautes amb més fàrmacs» (la matriu ja les mostra atenuades). */
-    if (S.tx.view === 'matriu') { var mm = D.matrixModel(r, r.scale, { intolerant: S.tx.intolerant }); if (mm) return h + '<div class="mx-wrap" id="mx-wrap">' + matrixInnerHTML(r, mm) + '</div>' + (pc ? '<details class="legend mx-lgd" id="mx-leg"><summary>Llegenda</summary>' + mxLegendHTML() + '</details>' : ''); }
+    if (S.tx.view === 'matriu') { var mm = D.matrixModel(r, r.scale, { intolerant: S.tx.intolerant }); if (mm) return h + '<div class="mx-wrap" id="mx-wrap">' + matrixInnerHTML(r, mm) + '</div>'; }
     ord.forEach(function (id) { if (firstOpen == null && by[id]) firstOpen = id; });
     var cols = '';
     ord.forEach(function (id) {
@@ -6794,7 +6930,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
         return;
       }
       var cards = '<ul class="rxl rxg">' + list.map(function (p, i) { return rxHTML(p, r, { star: i === 0 }); }).join('') + '</ul>';
-      if (pc) cols += '<section class="optb" id="blk-' + id + '"><h4 class="optb-h"><span class="tn">' + esc(lab) + '</span><span class="tc">' + list.length + '</span></h4>' + cards + '</section>';
+      if (pc) cols += '<section class="optb" id="blk-' + id + '"><h4 class="optb-h"><span class="tn">' + esc(lab) + '</span><span class="tc">' + list.length + (list.length === 1 ? ' pauta' : ' pautes') + '</span></h4>' + cards + '</section>';
       else {
         var key = 'b-' + id, open = S.tierOpen[key] !== undefined ? !!S.tierOpen[key] : id === firstOpen;
         cols += '<details class="tierd optb" id="tier-' + key + '"' + (open ? ' open' : '') + '><summary><span class="tn">' + esc(lab) + '</span><span class="tc">' + list.length + (list.length === 1 ? ' pauta' : ' pautes') + '</span></summary>' + cards + '</details>';
@@ -6955,10 +7091,9 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     h += fgBlock(r, mrc);
     /* S59/S63: «Més informació» al final d'Opcions (mòbil): el finançament de l'iPCSK9 i, a la vista Matriu, la llegenda (la matriu s'ha de poder llegir sense ella). */
     var toRefIn = false;
-    if (!isPC() && r.status === 'cal_intensificar') {
-      var mrows = '';
-      if (T.view === 'matriu') mrows += maccRow('mx-leg', 'Llegenda de la matriu', mxLegendHTML());
-      if (r.proposals.concat(r.dominated || [], r.best ? [r.best] : []).some(isInj)) mrows += maccRow('fund-line', 'Finançament de l’iPCSK9 ' + fundChip(), fundNoteHTML());
+    if (isPC()) { lastSummary5 = therapyText(ctx, r); return h; } /* S71 (bloc 1): a PC l'enllaç, les files de consulta i el peu són al «Més informació» final (#txmore5) */
+    if (r.status === 'cal_intensificar') {
+      var mrows = optMoreRows(r);
       /* S65 (pendent 2, reubicació): l'enllaç a Fàrmacs i evidència passa dins de «Més informació» (estalvia ~29 px a 393×660; la pestanya Fàrmacs continua a la barra). */
       if (mrows) mrows = '<p class="toref">' + TO_DRUGS_BTN + '</p>' + mrows;
       h += moreHTML('txmore-opt', mrows);
@@ -7100,12 +7235,24 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     if (estCites.length) h += '<details class="rx-sd"><summary>Fonts (' + estCites.length + ')</summary><ul class="tightl">' + estCites.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></details>';
     return h + tail;
   }
+  /* Files d'Opcions del «Més informació» (S59/S63; S71: compartides amb PC): llegenda de la matriu i finançament de l'iPCSK9. */
+  function optMoreRows(r) {
+    var m = '';
+    if (!r || r.status !== 'cal_intensificar') return m;
+    if (S.tx.view === 'matriu') m += maccRow('mx-leg', 'Llegenda de la matriu', mxLegendHTML());
+    if (r.proposals.concat(r.dominated || [], r.best ? [r.best] : []).some(isInj)) m += maccRow('fund-line', 'Finançament de l’iPCSK9 ' + fundChip(), fundNoteHTML());
+    return m;
+  }
+  /* S71 (bloc 1, T-6 a T-8): a PC Teràpia és una sola pàgina; un únic «Més informació» al final amb l'enllaç a Fàrmacs, el risc residual (c-no-HDL i apoB), la llegenda i el finançament. */
+  function txMorePCHTML() {
+    return moreHTML('txmore-pc', '<p class="toref">' + TO_DRUGS_BTN + '</p>' + secCardHTML() + '<div id="txm-opt">' + optMoreRows(lastPlan5) + '</div>') + FINE;
+  }
   function secCardHTML() {
     if (!goalCtx()) return '';
     var intro = '<p class="hint tight0">Els valors s’escriuen a la franja «Risc residual».' + (S.view !== 'tx' ? ' El c-no-HDL es calcula del colesterol total i l’HDL si els has introduït.' : '') + '</p>';
     if (!isPC()) return moreHTML('txmore-goal', intro + '<div id="sec-res">' + secResHTML() + '</div>');
-    return '<details class="legend more2" id="sec-box"' + (S.sec.open ? ' open' : '') + '><summary>Detall del risc residual: c-no-HDL i apoB</summary>' + intro +
-      '<div id="sec-res">' + secResHTML() + '</div></details>';
+    return '<details class="macc" id="sec-box"' + (S.sec.open ? ' open' : '') + '><summary>Risc residual: objectius i estimació del c-no-HDL i l’apoB</summary><div class="maccb">' + intro +
+      '<div id="sec-res">' + secResHTML() + '</div></div></details>';
   }
   function refreshSec() {
     var a = $('sec-res'); if (a) a.innerHTML = secResHTML();
@@ -7364,7 +7511,8 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     var mo = S.gen === 'moulin', cp = !isPC(), lead = mo ? MO_LEAD : DL_LEAD;
     var sw = '<span class="sr" id="lab-gen">Escala genètica</span>' + seg('gen', [['dlcn', 'DLCN'], ['moulin', 'Moulin']], S.gen, 'sm gensw', 'data-gen');
     if (cp) return '<div class="h2row genhead"><h2 class="sr">' + (mo ? 'Score de Moulin' : 'Test DLCN') + '</h2>' + sw + leadInfo(mo ? 'Ajuda sobre el score de Moulin' : 'Ajuda sobre el test DLCN', lead) + '</div>';
-    return '<div class="h2row genhead"><h2>' + (mo ? 'Score de Moulin' : 'Test DLCN') + '</h2>' + sw + '</div><p class="lead">' + lead + '</p>';
+    /* S71 (bloc 3 de la paritat, G-1, decisió 266): a PC el títol es veu, però la descripció és a l'ⓘ com al mòbil */
+    return '<div class="h2row genhead"><h2>' + (mo ? 'Score de Moulin' : 'Test DLCN') + '</h2>' + sw + leadInfo(mo ? 'Ajuda sobre el score de Moulin' : 'Ajuda sobre el test DLCN', lead) + '</div>';
   }
   function genHTML() { return genHeadHTML() + (S.gen === 'moulin' ? moulinHTML() : dlcnHTML()); }
   function moPts(p) { return (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + (Math.abs(p) === 1 ? ' punt' : ' punts'); }
@@ -7439,7 +7587,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     renderedPed = ped;
     var ah = dlAgeHint();
     var ageF = '<div class="fld flush genage"><label class="lab" for="dl-age">Edat' + tag('opt') + '</label><div class="num"><input id="dl-age" type="text" inputmode="decimal" autocomplete="off" data-dlk="age" value="' + (d.age == null ? '' : String(d.age).replace('.', ',')) + '"><span class="u">anys</span></div><p class="hint ' + ah.c + '" id="dl-age-h"' + (!ah.c ? ' hidden' : '') + '>' + esc(ah.t) + '</p></div>';
-    h = '<div class="dl-grid">' + (cp ? ageF : '<section class="card"><h3>Pacient</h3>' + ageF + '</section>');
+    h = '<div class="dl-grid">' + ageF; /* S71 (G-2): sense targeta «Pacient» a PC, com al mòbil */
     h += '<div id="dl-live">' + dlLiveHTML() + '</div><div class="dl-secs">';
     if (ped) {
       h += dlLdlCard('LDL i antecedents (menors de 18 anys)', '160');
@@ -7454,8 +7602,8 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
         if (sec.id === 'exam') {
           h += dlSecHTML('ldl', 'LDL sense tractament', dlLdlFields('135') +
             '<div class="cond">' + chk('dl-ontx', 'dl_ontx', 'El LDL és en tractament hipolipemiant', 'Cal el LDL sense tractament. Amb tractament, la puntuació pot quedar infravalorada.', d.onTx, 'data-dl="_onTx"') + '</div>' +
-            /* S65 (decisió 242, regla 3): al mòbil, la taula de punts del LDL és a «Més informació» */
-            (cp ? '' : DL_LDL_PTS) + dlCalcBoxHTML());
+            /* S65 (decisió 242, regla 3) i S71 (G-4): la taula de punts del LDL és a «Més informació», també a PC */
+            dlCalcBoxHTML());
         }
       });
     }
@@ -7501,7 +7649,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
   function dlFootHTML() {
     var c = dlcnCompute();
     if (c.err || c.ped || !c.r) return '';
-    return moreHTML('gen-dl', maccRowS('drug-gen-dlsrc', 'Fonts i criteris del test', '<ul><li>' + esc(DL_LEG) + '</li>' + (isPC() ? '' : '<li>' + DL_LDL_PTS.replace(/<\/?p[^>]*>/g, '') + '</li>') + '<li>' + esc(c.r.source) + '.</li><li>La XULA anomena «Taula 8» el test DLCN al text, però és la Taula 7 (p. 29); els criteris pediàtrics (Taula 8, p. 30) apareixen al text com a «taula 9».</li>' +
+    return moreHTML('gen-dl', maccRowS('drug-gen-dlsrc', 'Fonts i criteris del test', '<ul><li>' + esc(DL_LEG) + '</li>' + '<li>' + DL_LDL_PTS.replace(/<\/?p[^>]*>/g, '') + '</li>' + '<li>' + esc(c.r.source) + '.</li><li>La XULA anomena «Taula 8» el test DLCN al text, però és la Taula 7 (p. 29); els criteris pediàtrics (Taula 8, p. 30) apareixen al text com a «taula 9».</li>' +
       '<li>Les bandes de LDL de la SEA 2026 (Anexo 6) coincideixen amb la XULA; la franja més baixa hi surt impresa de manera incoherent («<190 mg/dL (>5,0 mmol/L)»). S’usa 155–189 mg/dL.</li></ul>')) +
       '<p class="fine">Suport a la decisió clínica; no substitueix el criteri facultatiu. Càlcul al dispositiu, sense dades de pacient.</p>';
   }
@@ -7679,7 +7827,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
   }
   function lcHTML() {
     var lcLead = 'Valors d’analítica del pacient: s’escriuen una sola vegada i es veuen igual a Risc, Teràpia i DLCN. Amb el perfil lipídic es calcula l’LDL (Friedewald, Martin-Hopkins, Sampson/NIH), sempre marcat com a calculat.';
-        return (!isPC() ? '<div class="h2row"><h2>Analítica</h2>' + leadInfo('Ajuda sobre l’analítica', lcLead) + '</div>' : '<h2>Analítica</h2><p class="lead">' + lcLead + '</p>') +
+        return '<div class="h2row"><h2>Analítica</h2>' + leadInfo('Ajuda sobre l’analítica', lcLead) + '</div>' + /* S71 (A-2, decisió 266): també a PC */
       '<div class="lc-cols"><div class="lc-in"><div class="fpair">' + lcField('tc', 'Col. total') + lcField('hdl', 'HDL') + '</div>' +
       '<div class="fpair">' + lcField('tg', 'Triglicèrids') + anField('ldl', 'LDL actual', S.ldl == null ? '' : anLip(S.ldl, 'ldl'), anMm('ldl') ? '3,5' : '135', anUnitBtn('ldl'), S.lc.calc ? 'v-calc' : '') + '</div>' +
       '<div class="fpair">' + anField('nonHdl', 'c-no-HDL', S.sec.nonHdl == null ? '' : anLip(S.sec.nonHdl, 'nonHdl'), anMm('nonHdl') ? '3,4' : '130', anUnitBtn('nonHdl')) + anField('apoB', 'apoB', S.sec.apoB == null ? '' : String(S.sec.apoB).replace('.', ','), '90', 'mg/dL') + '</div>' +
@@ -7788,7 +7936,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
       '<p class="hint" id="set-practice-hint">' + esc(practiceHint(SAVED.practice || 'Espanya')) + '</p></div>' +
       '<p class="fine">És el país de residència amb què comença cada pacient nou. No és una dada de pacient.</p></section>';
     h += '<section class="card setcard" id="set-dens"><h3>Densitat</h3><div class="fld flush"><span class="lab" id="lab-dens">Espaiat de les pantalles (mòbil)</span>' + seg('dens', [['compact', 'Compacta'], ['comfy', 'Còmoda']], SAVED.density === 'comfy' ? 'comfy' : 'compact', 'sm', 'data-dens') +
-      '<p class="hint" id="set-dens-hint">Només canvia l’espaiat i l’alçada dels controls, mai la mida de la lletra. «Compacta» és l’espaiat per defecte; a PC (≥900 px) l’espaiat és fix.</p></div></section>';
+      '<p class="hint" id="set-dens-hint">Només canvia l’espaiat i l’alçada dels controls, mai la mida de la lletra. «Compacta» és l’espaiat per defecte.</p></div></section>';
     h += '<section class="card setcard"><h3>Teràpia</h3><div class="fld"><span class="lab" id="lab-tx-scale">Escala d’eficàcia (% de reducció de LDL)</span>' +
       seg('tx-scale', [['SEA_2026', 'SEA 2026'], ['XULA_2022', 'XULA 2022']], S.tx.scale, 'sm', 'data-tx') +
       '<details class="ii"><summary aria-label="Sobre les escales"><span class="ic" aria-hidden="true">ⓘ</span></summary><p class="hint">Per defecte, Estàndards SEA 2026 (Tabla 11). La XULA 2022 (Annex, Taula 5) hi dona alguns valors diferents; quan no coincideixen, la teràpia mostra un avís.</p></details></div>' +
@@ -7910,14 +8058,17 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     if (S.tg == null) return h + '<p class="hint">Introdueix els triglicèrids en dejú a «Risc residual» (Objectiu) per veure què en diuen les guies. Es mostra a partir de 135 mg/dL (1,5 mmol/L).</p></div></section>';
     if (S.tg < 20 || S.tg > 5000) return h + note('bad', '<p><b>TG fora de rang.</b> Revisa el valor.</p>') + '</div></section>';
     if (S.tg < HTG_TG_MIN) return h + '<p class="hint">Amb TG per sota de 135 mg/dL, cap de les guies recollides proposa afegir icosapent etil ni fibrats per reduir el risc CV.</p></div></section>';
-    var ti = tgInfo(), o = ti.o;
-    h += '<p class="hint tight0">Informatiu: no entra a l’escala de reducció d’LDL ni en canvia les pautes. Condicions comprovades amb les dades ja entrades: risc <b>' + esc(LABELS[ctx.idx].toLowerCase()) + '</b>, estatina <b>' + (o.onStatin ? 'sí' : 'no') + '</b>, LDL actual ' + (o.ldl == null ? 'no informat' : esc(ldlU(o.ldl))) + ' (objectiu <' + esc(ldlU(o.ldlGoal)) + ').</p>';
+    var ti = tgInfo(), o = ti.o, pc = isPC(), info = [], h0 = h;
+    /* S72 (T-6): a PC els paràgrafs explicatius van a l'ⓘ del títol del bloc (el mòbil no canvia) */
+    var hint = function (cls, html) { if (pc) info.push(html); else h += '<p class="hint' + (cls ? ' ' + cls : '') + '">' + html + '</p>'; };
+    hint('tight0', 'Informatiu: no entra a l’escala de reducció d’LDL ni en canvia les pautes. Condicions comprovades amb les dades ja entrades: risc <b>' + esc(LABELS[ctx.idx].toLowerCase()) + '</b>, estatina <b>' + (o.onStatin ? 'sí' : 'no') + '</b>, LDL actual ' + (o.ldl == null ? 'no informat' : esc(ldlU(o.ldl))) + ' (objectiu <' + esc(ldlU(o.ldlGoal)) + ').');
     if (S.tg > 500) h += note('warn', '<p><b>TG >500 mg/dL.</b> La prioritat és prevenir la pancreatitis (dieta, alcohol, control glucèmic; fenofibrat i/o omega-3 ≥3 g/dia, segons la XULA 2022 i la SEA 2026), no reduir el risc CV. Això no és una recomanació de risc CV de cap guia.</p>');
-    if (o.ldl != null && o.ldlGoal != null && o.ldl >= o.ldlGoal) h += '<p class="hint">Pas 2: primer l’objectiu d’LDL (pautes de dalt); les guies de fibrats demanen l’LDL a objectiu i les d’icosapent, malgrat l’estatina.</p>';
+    if (o.ldl != null && o.ldlGoal != null && o.ldl >= o.ldlGoal) hint('', 'Pas 2: primer l’objectiu d’LDL (pautes de dalt); les guies de fibrats demanen l’LDL a objectiu i les d’icosapent, malgrat l’estatina.');
     var low = starPautes(r).filter(function (p) { return p.expectedLdl != null && p.expectedLdl < 40; })[0];
-    if (low && ti.cards.some(function (c) { return c.d === 'epa'; })) h += '<p class="hint">Amb la pauta d’LDL ★ (LDL esperat ≈' + esc(ldlU(low.expectedLdl)) + ') l’LDL quedaria per sota de 40 mg/dL. El finançament de l’icosapent (LDL >40 i ≤100) i la fila de l’ESC 2026 (LDL >40) s’avaluen amb l’LDL actual.</p>';
+    if (low && ti.cards.some(function (c) { return c.d === 'epa'; })) hint('', 'Amb la pauta d’LDL ★ (LDL esperat ≈' + esc(ldlU(low.expectedLdl)) + ') l’LDL quedaria per sota de 40 mg/dL. El finançament de l’icosapent (LDL >40 i ≤100) i la fila de l’ESC 2026 (LDL >40) s’avaluen amb l’LDL actual.');
     if (ti.ok.length) h += '<ul class="rxl">' + ti.ok.map(function (c, i) { return tgCardHTML(c, ti, i === 0); }).join('') + '</ul>';
     else h += '<p class="hint"><b>Cap complement indicat ara</b> amb les dades entrades.</p>';
+    if (pc && info.length) h = h0.replace('</h4><div id="htg-body">', '</h4>' + leadInfo('Què vol dir: Triglicèrids (complement)', info.join(' ')) + '<div id="htg-body">') + h.slice(h0.length);
     if (ti.no.length) h += '<details class="tierd" id="tier-tgno"' + (S.tierOpen['tgno'] ? ' open' : '') + '><summary><span class="tn">No indicats ara</span><span class="tc">' + ti.no.length + '</span></summary><ul class="rxl">' + ti.no.map(function (c) { return tgCardHTML(c, ti, false); }).join('') + '</ul></details>';
     return h + '</div></section>';
   }
@@ -7938,8 +8089,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
   }
   function rrTileHTML() {
     var st = rrState(), open = !!S.sec.open, calc = nhCalc(), sv = S.sec;
-    var rrh = isPC() ? '<button type="button" class="rr-h" data-act="rr-toggle" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="sec-box"><span class="rr-t">Risc residual</span><span class="rr-s" id="rr-s">' + esc(st.txt) + '</span><span class="rr-d" aria-hidden="true">Detall ' + (open ? '▴' : '▾') + '</span></button>'
-      : '<div class="rr-h rr-hd"><span class="rr-t">Risc residual</span><span class="rr-s" id="rr-s">' + esc(st.txt) + '</span></div>';
+    var rrh = '<div class="rr-h rr-hd"><span class="rr-t">Risc residual</span><span class="rr-s" id="rr-s">' + esc(st.txt) + '</span></div>';
     return '<section class="rrtile ' + st.cls + '" id="rr-tile" aria-label="Risc residual">' + rrh +
       '<div class="rr-cells">' + rrCell('t-tg', 'TG', 'data-htg="tg"', tgShown(), S.u.tg === 'mmol' ? '1,7' : '150', tgUnit()) +
       rrCell('sec-nonhdl', 'c-no-HDL', 'data-sec="nonHdl"', sv.nonHdl == null ? '' : String(sv.nonHdl).replace('.', ','), calc != null ? fmt(calc, 0) : '130', 'mg/dL', calc != null ? 'calc' : '') +
@@ -7950,7 +8100,6 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     var t = $('rr-tile'); if (!t) return;
     var st = rrState(); t.className = 'rrtile ' + st.cls;
     var x = $('rr-s'); if (x) x.textContent = st.txt;
-    var b = t.querySelector('button.rr-h'); if (b) { b.setAttribute('aria-expanded', S.sec.open ? 'true' : 'false'); var dd = b.querySelector('.rr-d'); if (dd) dd.textContent = 'Detall ' + (S.sec.open ? '▴' : '▾'); }
   }
   /* Fàrmacs: criteris de finançament de l'icosapent comprovats amb les dades ja entrades (només si hi ha TG i risc). */
   function epaFundingHTML() {
@@ -8061,9 +8210,9 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     if (parts.length) h += '<p class="mxabs">Sense recomanació: ' + esc(parts.join('; ')) + '.</p>';
     if (m.pending.length) h += '<div class="pendl">' + m.pending.map(function (x) { return '<span class="pendc" title="' + esc(x.why) + '">' + esc(x.short) + ' · pendent</span>'; }).join('') + '</div>';
     if (m.disc.length) {
-      h += '<h4 class="dsh">⚠ Les guies no coincideixen (' + m.disc.length + ')</h4>' + m.disc.map(function (d) {
+      h += '<h4 class="dsh">⚠ Les guies no coincideixen (' + m.disc.length + ')</h4><div class="dsg">' + m.disc.map(function (d) {
         return '<button type="button" class="dsb" data-act="disc-open" data-disc="' + d.id + '"><span>' + esc(d.t) + '</span>' + CHEV_R + '</button>';
-      }).join('');
+      }).join('') + '</div>'; /* S72 (F-3): a PC, en dues columnes */
     }
     /* S64 (decisió 242, regla 3): la llegenda de la taula és a l'ⓘ de la fila del selector, no una línia fixa. */
     h = h.replace('<!--sitlg-->', leadInfo('llegenda de la taula', '<span class="mxlg"><span><span class="rcl rc-I">I · A</span> classe · nivell</span> <span><span class="rcl rc-ng">sense classe</span> la guia no grada</span> <span><b>—</b> no en parla</span> <span class="mxw">⚠ difereix</span></span>'));
@@ -8174,10 +8323,13 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     var drLead = 'Per a cada fàrmac, què està <b>estudiat</b>, <b>autoritzat</b> (EMA/AEMPS: consulta la fitxa tècnica) i <b>finançat</b> (BIFIMED/CatSalut), sempre per separat.';
     var scTxt = 'Escala d’eficàcia activa: <b>' + esc(D.SOURCES[sc].label) + '</b> (' + esc(D.SOURCES[sc].cite) + '). Es canvia a <button type="button" class="lnkbtn" data-act="open-settings">Ajustos</button>. Les escales de la XULA, la SEA 2026, l’ESC/EAS i l’Excel no coincideixen: la comparativa és al final.';
     var cpd = !isPC();
-    var h = cpd ? '<div class="h2row"><h2>Fàrmacs i evidència</h2>' + leadInfo('Ajuda sobre aquesta pestanya', S.drugTab === 'drug' ? drLead + ' ' + scTxt : drLead) + '</div>' : '<h2>Fàrmacs i evidència</h2><p class="lead">' + drLead + '</p>';
+    /* S71 (F-1/F-2, decisió 266): a PC, com al mòbil, la frase d'entrada i l'escala activa són a l'ⓘ (l'escala, només a «Per fàrmac») */
+    var h = '<div class="h2row"><h2>Fàrmacs i evidència</h2>' + leadInfo('Ajuda sobre aquesta pestanya', S.drugTab === 'drug' ? drLead + ' ' + scTxt : drLead) + '</div>';
     var tab = S.drugTab === 'drug' ? 'drug' : 'sit';
-    var sw = '<div class="h2row drugsw"><span class="sr" id="lab-dtab">Vista de fàrmacs i evidència</span>' + seg('dtab', [['sit', 'Per situació clínica'], ['drug', 'Per fàrmac']], tab, 'sm gensw dtab', 'data-dtab') + '</div>';
-    h += sw;
+    var swIn = '<span class="sr" id="lab-dtab">Vista de fàrmacs i evidència</span>' + seg('dtab', [['sit', 'Per situació clínica'], ['drug', 'Per fàrmac']], tab, 'sm gensw dtab', 'data-dtab');
+    /* S72 (F-1): a PC el commutador va a la mateixa fila que el títol */
+    if (cpd) h += '<div class="h2row drugsw">' + swIn + '</div>';
+    else h = h.replace(/<\/div>$/, '<div class="drugsw dsw-pc">' + swIn + '</div></div>');
     /* Una fila plana de «Més informació» (estat a S.drugOpen, ids drug-*) */
     function mrow(id, title, sub, inner) {
       var cid = 'drug-' + id;
@@ -8190,7 +8342,7 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
         mrow('t9', 'Criteri clínic i finançament dels anti-PCSK9', 'Taula 9 · BIFIMED · CatSalut', pcsk9HTML()));
       return h + FINE;
     }
-    h += (cpd ? '<h3 class="sr">Per fàrmac</h3>' : '<h3 class="sith sith2">Per fàrmac</h3><p class="hint tight0">' + scTxt + '</p>');
+    h += (cpd ? '<h3 class="sr">Per fàrmac</h3>' : '<h3 class="sith sith2">Per fàrmac</h3>');
     /* Estatines */
     h += '<div class="drugs-grid">';
     h += drugCard('statin', 'Estatines', 'intensitat i dosi',
@@ -8542,7 +8694,6 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     if (a('data-s')) {
       var k = a('data-s'), val = t.value;
       if (k === 'smoker') S.smoker = val === 'yes';
-      else if (k === 'override') { S.override = +val; return renderMain(); }
       else if (k === 'thr') { S.thresholdSet = val; saveSettings(); return renderMain(); }
       else S[k] = val;
       if (k === 'sex') { var fw = $('fhpre-wrap'); if (fw) fw.hidden = val !== 'F'; }
@@ -8665,7 +8816,6 @@ html { scroll-padding-top: calc(100px + env(safe-area-inset-top)); scroll-paddin
     if (e.target.id === 'country') S.countryOpen = e.target.open;
     else if (e.target.id === 'mods-box') S.modsOpen = e.target.open;
     else if (e.target.id && e.target.id.indexOf('mg-') === 0) S.mg[e.target.id.slice(3)] = e.target.open;
-    else if (e.target.id === 'ovr-box') S.ovrOpen = e.target.open;
     else if (e.target.id === 'leg-box') S.legOpen = e.target.open;
     else if (e.target.id === 'dl-calc-box') S.dl.calcOpen = e.target.open;
     else if (e.target.id && e.target.id.indexOf('dls-') === 0) S.dl.open[e.target.id.slice(4)] = e.target.open;
